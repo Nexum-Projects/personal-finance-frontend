@@ -84,6 +84,7 @@ it("keeps the latest chart data when an earlier grouping responds last", async (
       initialMonthlyAnalyticsFailed={false}
       initialAnalyticsYear={2026}
       availableYears={[2026]}
+      creditCards={[]}
     />
   )
 

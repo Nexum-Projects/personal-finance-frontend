@@ -16,6 +16,7 @@ describe("quickCreateFor", () => {
     ["/dashboard/transfers", "/dashboard/transfers/new"],
     ["/dashboard/accounts/abc", "/dashboard/accounts/new"],
     ["/dashboard/categories", "/dashboard/categories/new"],
+    ["/dashboard/cards", "/dashboard/accounts/new"],
     ["/dashboard/monthly-periods", "/dashboard/monthly-periods/new"],
     ["/dashboard/docs", "/dashboard/transactions/expenses/new"],
   ])("en %s abre %s", (path, href) => {

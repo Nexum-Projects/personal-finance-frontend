@@ -14,6 +14,9 @@ export interface Account {
   accountType: string
   currentBalanceCents: number
   currency: string
+  creditLimitCents?: number | null
+  statementDay?: number | null
+  paymentDueDay?: number | null
   createdAt: string
   updatedAt: string
 }

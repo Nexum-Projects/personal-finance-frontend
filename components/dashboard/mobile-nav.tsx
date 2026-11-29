@@ -41,6 +41,11 @@ const SECTION_CREATE: ReadonlyArray<{
     labelKey: "accounts.new",
   },
   {
+    prefix: "/dashboard/cards",
+    href: "/dashboard/accounts/new",
+    labelKey: "cards.new",
+  },
+  {
     prefix: "/dashboard/categories",
     href: "/dashboard/categories/new",
     labelKey: "categories.new",

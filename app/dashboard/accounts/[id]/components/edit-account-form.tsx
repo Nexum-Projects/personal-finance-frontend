@@ -64,6 +64,12 @@ export function EditAccountForm({ account, backToHref }: Props) {
       defaultValues={{
         name: account.name,
         accountType: account.accountType,
+        creditLimit:
+          account.creditLimitCents == null
+            ? null
+            : account.creditLimitCents / 100,
+        statementDay: account.statementDay ?? null,
+        paymentDueDay: account.paymentDueDay ?? null,
       }}
       onSubmit={onSubmit}
       isSubmitting={isSubmitting}

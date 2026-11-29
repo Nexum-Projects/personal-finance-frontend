@@ -11,6 +11,8 @@ import {
 import { DateRangePicker } from "./date-range-picker"
 import { DashboardCharts } from "./dashboard-charts"
 import { MonthlyPeriodsAnalyticsTable } from "./monthly-periods-analytics-table"
+import { CreditCardsOverview } from "./credit-cards-overview"
+import type { CreditCardSummary } from "@/app/actions/accounts"
 import {
   getAnalyticsSummary,
   getExpenseCategoryBreakdown,
@@ -43,6 +45,7 @@ interface DashboardContentProps {
   initialMonthlyAnalyticsFailed: boolean
   initialAnalyticsYear: number
   availableYears: number[]
+  creditCards: CreditCardSummary[]
 }
 
 export function DashboardContent({
@@ -56,6 +59,7 @@ export function DashboardContent({
   initialMonthlyAnalyticsFailed,
   initialAnalyticsYear,
   availableYears,
+  creditCards,
 }: DashboardContentProps) {
   const { preferredCurrency, timeZoneIana } = useUserPreferences()
   const { t } = useI18n()
@@ -351,6 +355,8 @@ export function DashboardContent({
           </CardContent>
         </Card>
       </div>
+
+      <CreditCardsOverview cards={creditCards} />
 
       {/* Cards adicionales */}
       <div className="grid gap-4 md:grid-cols-2">
