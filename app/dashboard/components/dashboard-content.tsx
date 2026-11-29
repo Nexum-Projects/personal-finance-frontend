@@ -12,6 +12,8 @@ import { DateRangePicker } from "./date-range-picker"
 import { DashboardCharts } from "./dashboard-charts"
 import { MonthlyPeriodsAnalyticsTable } from "./monthly-periods-analytics-table"
 import { CreditCardsOverview } from "./credit-cards-overview"
+import { SavingsGoalsOverview } from "../savings-goals/components/savings-goals-overview"
+import type { SavingsGoal } from "@/app/actions/savings-goals"
 import type { CreditCardSummary } from "@/app/actions/accounts"
 import type { Loan } from "@/app/actions/loans"
 import {
@@ -48,6 +50,7 @@ interface DashboardContentProps {
   availableYears: number[]
   creditCards: CreditCardSummary[]
   loans?: Loan[]
+  savingsGoals?: SavingsGoal[]
 }
 
 export function DashboardContent({
@@ -63,6 +66,7 @@ export function DashboardContent({
   availableYears,
   creditCards,
   loans = [],
+  savingsGoals = [],
 }: DashboardContentProps) {
   const { preferredCurrency, timeZoneIana } = useUserPreferences()
   const { t } = useI18n()
@@ -360,6 +364,8 @@ export function DashboardContent({
       </div>
 
       <CreditCardsOverview cards={creditCards} loans={loans} />
+
+      <SavingsGoalsOverview goals={savingsGoals} />
 
       {/* Cards adicionales */}
       <div className="grid gap-4 md:grid-cols-2">

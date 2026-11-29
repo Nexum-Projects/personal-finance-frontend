@@ -10,6 +10,7 @@ import { getMonthlyPeriodsAnalytics } from "@/app/actions/monthly-periods/analyt
 import { findManyMonthlyPeriods } from "@/app/actions/monthly-periods"
 import { findCreditCards } from "@/app/actions/accounts"
 import { findManyLoans } from "@/app/actions/loans"
+import { findManySavingsGoals } from "@/app/actions/savings-goals"
 import getSessionPreferences from "@/app/actions/auth/get-session-preferences"
 import { timeZoneToIana } from "@/utils/user-preferences"
 import type { ActionResponse } from "@/app/actions/types"
@@ -84,6 +85,7 @@ export default async function DashboardPage() {
     monthlyPeriodsResult,
     creditCardsResult,
     loansResult,
+    savingsGoalsResult,
   ] = await Promise.allSettled([
     getAnalyticsSummary({
       startDate: dateRange.startDate,
@@ -109,6 +111,7 @@ export default async function DashboardPage() {
     }),
     findCreditCards(),
     findManyLoans({ pagination: false }),
+    findManySavingsGoals("ACTIVE"),
   ])
 
   const summary =
@@ -143,6 +146,7 @@ export default async function DashboardPage() {
       : []
   const creditCards = settledData(creditCardsResult) ?? []
   const loans = settledData(loansResult)?.data ?? []
+  const savingsGoals = settledData(savingsGoalsResult) ?? []
   const totalAccounts = summary?.totalAccounts ?? 0
 
   return (
@@ -164,6 +168,7 @@ export default async function DashboardPage() {
           availableYears={[...availableYears, currentYear]}
           creditCards={creditCards}
           loans={loans}
+          savingsGoals={savingsGoals}
         />
       </div>
     </div>

@@ -13,6 +13,9 @@ API mediante Server Actions (`app/actions/*`, axios en `app/actions/baseAxios.ts
   alta y edición con interés opcional (vista previa en `loan-format.ts`, que replica el
   cálculo del API), detalle con abonos y tabla de pagos. «Próximos pagos» del Inicio
   (`credit-cards-overview.tsx`) mezcla tarjetas y préstamos.
+- `app/dashboard/savings-goals/` — metas de ahorro: tarjetas con avance y proyección
+  (calculados en el API), filtro por estado, cumplir/cancelar/eliminar y formulario
+  con cuentas vinculadas. El Inicio muestra las 3 metas activas de mayor prioridad.
 - `utils/env.ts` — variables de entorno.
 - i18n: textos vía `t("…")`; no hardcodear strings en la UI.
 
