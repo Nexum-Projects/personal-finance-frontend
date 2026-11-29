@@ -9,6 +9,9 @@ API mediante Server Actions (`app/actions/*`, axios en `app/actions/baseAxios.ts
   transactions, transfers, monthly-periods, admin…), con su `components/`.
 - `app/actions/<módulo>/` — Server Actions hacia el API.
 - `components/ui/` — componentes shadcn.
+- `app/dashboard/savings-goals/` — metas de ahorro: tarjetas con avance y proyección
+  (calculados en el API), filtro por estado, cumplir/cancelar/eliminar y formulario
+  con cuentas vinculadas. El Inicio muestra las 3 metas activas de mayor prioridad.
 - `utils/env.ts` — variables de entorno.
 - i18n: textos vía `t("…")`; no hardcodear strings en la UI.
 

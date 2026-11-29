@@ -46,6 +46,11 @@ const SECTION_CREATE: ReadonlyArray<{
     labelKey: "cards.new",
   },
   {
+    prefix: "/dashboard/savings-goals",
+    href: "/dashboard/savings-goals/new",
+    labelKey: "savingsGoals.new",
+  },
+  {
     prefix: "/dashboard/categories",
     href: "/dashboard/categories/new",
     labelKey: "categories.new",
