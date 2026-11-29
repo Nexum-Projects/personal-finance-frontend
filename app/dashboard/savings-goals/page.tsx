@@ -68,7 +68,9 @@ export default async function SavingsGoalsPage(props: Props) {
       </nav>
 
       {result.status === "error" ? (
-        <p className="text-destructive">{t("savingsGoals.errorLoad")}</p>
+        <p className="rounded-2xl border bg-card px-4 py-10 text-center text-muted-foreground">
+          {t("savingsGoals.errorLoad")}
+        </p>
       ) : (
         <>
           {rate !== undefined && filter === "ACTIVE" && (

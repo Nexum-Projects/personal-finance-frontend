@@ -6,7 +6,8 @@ export const ES_SAVINGS_GOALS_MESSAGES = {
   "savingsGoals.newTitle": "Nueva meta de ahorro",
   "savingsGoals.editTitle": "Editar meta",
   "savingsGoals.backToList": "Volver a metas",
-  "savingsGoals.errorLoad": "No se pudieron cargar las metas",
+  "savingsGoals.errorLoad":
+    "Por ahora no podemos mostrar tus metas. Inténtalo de nuevo en unos minutos.",
   "savingsGoals.errorSave": "No se pudo guardar la meta",
   "savingsGoals.errorAction": "No se pudo actualizar la meta",
   "savingsGoals.empty": "No hay metas que mostrar",
@@ -79,7 +80,8 @@ export const EN_SAVINGS_GOALS_MESSAGES: Record<
   "savingsGoals.newTitle": "New savings goal",
   "savingsGoals.editTitle": "Edit goal",
   "savingsGoals.backToList": "Back to goals",
-  "savingsGoals.errorLoad": "Goals could not be loaded",
+  "savingsGoals.errorLoad":
+    "We cannot show your goals right now. Please try again in a few minutes.",
   "savingsGoals.errorSave": "The goal could not be saved",
   "savingsGoals.errorAction": "The goal could not be updated",
   "savingsGoals.empty": "There are no goals to show",
@@ -152,7 +154,8 @@ export const PT_SAVINGS_GOALS_MESSAGES: Record<
   "savingsGoals.newTitle": "Nova meta de poupança",
   "savingsGoals.editTitle": "Editar meta",
   "savingsGoals.backToList": "Voltar às metas",
-  "savingsGoals.errorLoad": "Não foi possível carregar as metas",
+  "savingsGoals.errorLoad":
+    "No momento não conseguimos mostrar suas metas. Tente novamente em alguns minutos.",
   "savingsGoals.errorSave": "Não foi possível salvar a meta",
   "savingsGoals.errorAction": "Não foi possível atualizar a meta",
   "savingsGoals.empty": "Não há metas para mostrar",
