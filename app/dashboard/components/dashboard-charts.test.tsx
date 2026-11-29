@@ -56,6 +56,12 @@ describe("Dashboard charts", () => {
     const disclosure = screen.getByText("Ver más categorías (1)")
     fireEvent.click(disclosure)
     expect(disclosure.closest("details")?.open).toBe(true)
+    // Extra rows scroll inside a capped, labelled region.
+    const region = screen.getByRole("region", {
+      name: "Ver más categorías (1)",
+    })
+    expect(region.className).toContain("max-h-72")
+    expect(region.className).toContain("overflow-y-auto")
     expect(
       within(disclosure.closest("details")!).getByText("Categoría 0")
     ).toBeTruthy()

@@ -111,7 +111,17 @@ export function CategoryBreakdownChart({
               count: sorted.length - visibleRows,
             })}
           </summary>
-          {renderRows(sorted.slice(visibleRows))}
+          {/* Capped height: a long list scrolls instead of stretching the card
+              and leaving the neighbouring one with a large empty area. Browsers
+              make a scroller without focusable children keyboard-focusable. */}
+          <section
+            className="max-h-72 overflow-y-auto overscroll-contain pr-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            aria-label={t("dashboard.charts.moreCategories", {
+              count: sorted.length - visibleRows,
+            })}
+          >
+            {renderRows(sorted.slice(visibleRows))}
+          </section>
         </details>
       )}
     </div>
