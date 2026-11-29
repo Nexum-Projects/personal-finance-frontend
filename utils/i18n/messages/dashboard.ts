@@ -36,15 +36,24 @@ export const ES_DASHBOARD_MESSAGES = {
   "dashboard.trends.series.net": "Neto",
   "dashboard.trends.series.savings": "Ahorros",
 
+  "dashboard.charts.heading": "Gráficas financieras",
+  "dashboard.charts.rangeTotal": "Total del período",
+  "dashboard.charts.moreCategories": "Ver más categorías ({count})",
+  "dashboard.charts.noAccounts": "No hay cuentas disponibles",
+  "dashboard.charts.selectedBalance": "Balance seleccionado",
+  "dashboard.charts.assets": "Activos · {count}",
+  "dashboard.charts.debts": "Deudas · {count}",
+  "dashboard.charts.visibleSeries": "Series visibles",
+  "dashboard.charts.showValues": "Ver valores del gráfico",
+  "dashboard.charts.period": "Período",
+
   "dashboard.pies.expensesByCategory": "Gastos por Categoría",
   "dashboard.pies.expensesByCategory.subtitle": "Distribución de gastos",
   "dashboard.pies.incomeByCategory": "Ingresos por Categoría",
   "dashboard.pies.incomeByCategory.subtitle": "Distribución de ingresos",
   "dashboard.pies.balanceByAccount": "Balance por Cuenta",
   "dashboard.pies.balanceByAccount.subtitle":
-    "Distribución del balance total por cuenta",
-  "dashboard.pies.balanceByAccount.selectedTotal":
-    "Total seleccionado: {value}",
+    "Compara saldos e incluye las cuentas que quieras sumar",
   "dashboard.pies.balanceByAccount.noneSelected":
     "Selecciona al menos una cuenta para ver la gráfica.",
 
@@ -128,6 +137,17 @@ export const EN_DASHBOARD_MESSAGES = {
   "dashboard.trends.series.net": "Net",
   "dashboard.trends.series.savings": "Savings",
 
+  "dashboard.charts.heading": "Financial charts",
+  "dashboard.charts.rangeTotal": "Period total",
+  "dashboard.charts.moreCategories": "Show more categories ({count})",
+  "dashboard.charts.noAccounts": "No accounts available",
+  "dashboard.charts.selectedBalance": "Selected balance",
+  "dashboard.charts.assets": "Assets · {count}",
+  "dashboard.charts.debts": "Debts · {count}",
+  "dashboard.charts.visibleSeries": "Visible series",
+  "dashboard.charts.showValues": "View chart values",
+  "dashboard.charts.period": "Period",
+
   "dashboard.pies.expensesByCategory": "Expenses by Category",
   "dashboard.pies.expensesByCategory.subtitle": "Expense distribution",
   "dashboard.pies.incomeByCategory": "Income by Category",
@@ -135,7 +155,6 @@ export const EN_DASHBOARD_MESSAGES = {
   "dashboard.pies.balanceByAccount": "Balance by Account",
   "dashboard.pies.balanceByAccount.subtitle":
     "Total balance distribution by account",
-  "dashboard.pies.balanceByAccount.selectedTotal": "Selected total: {value}",
   "dashboard.pies.balanceByAccount.noneSelected":
     "Select at least one account to see the chart.",
 
@@ -217,14 +236,24 @@ export const PT_DASHBOARD_MESSAGES = {
   "dashboard.trends.series.net": "Líquido",
   "dashboard.trends.series.savings": "Poupança",
 
+  "dashboard.charts.heading": "Gráficos financeiros",
+  "dashboard.charts.rangeTotal": "Total do período",
+  "dashboard.charts.moreCategories": "Ver mais categorias ({count})",
+  "dashboard.charts.noAccounts": "Nenhuma conta disponível",
+  "dashboard.charts.selectedBalance": "Saldo selecionado",
+  "dashboard.charts.assets": "Ativos · {count}",
+  "dashboard.charts.debts": "Dívidas · {count}",
+  "dashboard.charts.visibleSeries": "Séries visíveis",
+  "dashboard.charts.showValues": "Ver valores do gráfico",
+  "dashboard.charts.period": "Período",
+
   "dashboard.pies.expensesByCategory": "Despesas por Categoria",
   "dashboard.pies.expensesByCategory.subtitle": "Distribuição de despesas",
   "dashboard.pies.incomeByCategory": "Receitas por Categoria",
   "dashboard.pies.incomeByCategory.subtitle": "Distribuição de receitas",
   "dashboard.pies.balanceByAccount": "Saldo por Conta",
   "dashboard.pies.balanceByAccount.subtitle":
-    "Distribuição do saldo total por conta",
-  "dashboard.pies.balanceByAccount.selectedTotal": "Total selecionado: {value}",
+    "Compare saldos e escolha quais contas incluir",
   "dashboard.pies.balanceByAccount.noneSelected":
     "Selecione pelo menos uma conta para ver o gráfico.",
 
