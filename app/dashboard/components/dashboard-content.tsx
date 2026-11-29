@@ -15,6 +15,7 @@ import { CreditCardsOverview } from "./credit-cards-overview"
 import { SavingsGoalsOverview } from "../savings-goals/components/savings-goals-overview"
 import type { SavingsGoal } from "@/app/actions/savings-goals"
 import type { CreditCardSummary } from "@/app/actions/accounts"
+import type { Loan } from "@/app/actions/loans"
 import {
   getAnalyticsSummary,
   getExpenseCategoryBreakdown,
@@ -48,6 +49,7 @@ interface DashboardContentProps {
   initialAnalyticsYear: number
   availableYears: number[]
   creditCards: CreditCardSummary[]
+  loans?: Loan[]
   savingsGoals?: SavingsGoal[]
 }
 
@@ -63,6 +65,7 @@ export function DashboardContent({
   initialAnalyticsYear,
   availableYears,
   creditCards,
+  loans = [],
   savingsGoals = [],
 }: DashboardContentProps) {
   const { preferredCurrency, timeZoneIana } = useUserPreferences()
@@ -360,7 +363,7 @@ export function DashboardContent({
         </Card>
       </div>
 
-      <CreditCardsOverview cards={creditCards} />
+      <CreditCardsOverview cards={creditCards} loans={loans} />
 
       <SavingsGoalsOverview goals={savingsGoals} />
 

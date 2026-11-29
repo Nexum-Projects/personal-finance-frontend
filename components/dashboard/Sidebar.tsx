@@ -15,6 +15,7 @@ import {
   ArrowLeftRight,
   BookOpen,
   CreditCard,
+  HandCoins,
   PiggyBank,
   Shield,
 } from "lucide-react"
@@ -31,6 +32,7 @@ const mainNavigationItems = [
   { nameKey: "nav.dashboard", href: "/dashboard", icon: House },
   { nameKey: "nav.accounts", href: "/dashboard/accounts", icon: Wallet },
   { nameKey: "nav.cards", href: "/dashboard/cards", icon: CreditCard },
+  { nameKey: "nav.loans", href: "/dashboard/loans", icon: HandCoins },
   {
     nameKey: "nav.savingsGoals",
     href: "/dashboard/savings-goals",
