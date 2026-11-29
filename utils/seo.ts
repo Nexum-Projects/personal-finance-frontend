@@ -132,27 +132,10 @@ export function buildLandingStructuredData() {
 }
 
 export function buildRegisterMetadata(): Metadata {
+  // Invitation-only: the page is useless without a link, so it stays out of search.
   return {
-    title: "Crear cuenta gratuita",
-    description:
-      "Regístrate gratis en Personal Finance y empieza a controlar ingresos, gastos, cuentas y presupuestos mensuales desde un dashboard claro.",
-    alternates: {
-      canonical: `${siteUrl}/register`,
-    },
-    openGraph: {
-      type: "website",
-      locale: "es_GT",
-      url: `${siteUrl}/register`,
-      siteName,
-      title: `${siteName} | Crear cuenta gratuita`,
-      description:
-        "Crea tu cuenta gratis y organiza tus finanzas personales con presupuestos, categorías y reportes.",
-      images: [ogImage],
-    },
-    robots: {
-      index: true,
-      follow: true,
-    },
+    title: "Crear cuenta",
+    robots: { index: false, follow: false },
   }
 }
 

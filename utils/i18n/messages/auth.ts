@@ -8,14 +8,14 @@ export const ES_AUTH_MESSAGES = {
   "auth.login.submit": "Iniciar sesión",
   "auth.login.submitting": "Iniciando sesión...",
   "auth.login.forgotPassword": "¿Olvidaste tu contraseña?",
-  "auth.login.noAccount": "¿No tienes cuenta?",
-  "auth.login.createAccount": "Crear cuenta",
+  "auth.login.invitationOnly":
+    "¿No tienes cuenta? Pide una invitación al administrador.",
   "auth.login.confirmEmail.cta": "¿Necesitas confirmar tu email?",
   "auth.login.confirmEmail.link": "Reenviar correo de confirmación",
 
   "auth.register.title": "Crear cuenta",
   "auth.register.subtitle":
-    "Completa tus datos. Te enviaremos un correo para confirmar tu email.",
+    "Completa tus datos para crear tu cuenta con esta invitación.",
   "auth.register.access.title": "Datos de acceso",
   "auth.register.access.subtitle":
     "Estos datos se usarán para iniciar sesión en el sistema",
@@ -26,6 +26,13 @@ export const ES_AUTH_MESSAGES = {
   "auth.register.submitting": "Creando cuenta...",
   "auth.register.haveAccount": "¿Ya tienes cuenta?",
   "auth.register.login": "Inicia sesión",
+  "auth.register.success": "Cuenta creada. ¡Bienvenido!",
+  "auth.invitation.missing.title": "Necesitas una invitación",
+  "auth.invitation.missing.description":
+    "Las cuentas se crean solo con un enlace de invitación. Pídeselo al administrador.",
+  "auth.invitation.invalid.title": "Este enlace ya no sirve",
+  "auth.invitation.invalid.description":
+    "La invitación ya se usó, se revocó o caducó. Pide un enlace nuevo al administrador.",
 } as const
 
 export const EN_AUTH_MESSAGES = {
@@ -37,14 +44,14 @@ export const EN_AUTH_MESSAGES = {
   "auth.login.submit": "Sign in",
   "auth.login.submitting": "Signing in...",
   "auth.login.forgotPassword": "Forgot your password?",
-  "auth.login.noAccount": "Don't have an account?",
-  "auth.login.createAccount": "Create account",
+  "auth.login.invitationOnly":
+    "Don't have an account? Ask the administrator for an invitation.",
   "auth.login.confirmEmail.cta": "Need to confirm your email?",
   "auth.login.confirmEmail.link": "Resend confirmation email",
 
   "auth.register.title": "Create account",
   "auth.register.subtitle":
-    "Fill in your details. We'll send you an email to confirm your address.",
+    "Fill in your details to create your account with this invitation.",
   "auth.register.access.title": "Access details",
   "auth.register.access.subtitle": "These details are used to sign in",
   "auth.register.prefs.title": "Preferences",
@@ -54,6 +61,13 @@ export const EN_AUTH_MESSAGES = {
   "auth.register.submitting": "Creating account...",
   "auth.register.haveAccount": "Already have an account?",
   "auth.register.login": "Sign in",
+  "auth.register.success": "Account created. Welcome!",
+  "auth.invitation.missing.title": "You need an invitation",
+  "auth.invitation.missing.description":
+    "Accounts are created only from an invitation link. Ask the administrator for one.",
+  "auth.invitation.invalid.title": "This link no longer works",
+  "auth.invitation.invalid.description":
+    "The invitation was used, revoked or has expired. Ask the administrator for a new link.",
 } as const
 
 export const PT_AUTH_MESSAGES = {
@@ -65,14 +79,14 @@ export const PT_AUTH_MESSAGES = {
   "auth.login.submit": "Entrar",
   "auth.login.submitting": "Entrando...",
   "auth.login.forgotPassword": "Esqueceu sua senha?",
-  "auth.login.noAccount": "Não tem uma conta?",
-  "auth.login.createAccount": "Criar conta",
+  "auth.login.invitationOnly":
+    "Não tem uma conta? Peça um convite ao administrador.",
   "auth.login.confirmEmail.cta": "Precisa confirmar seu email?",
   "auth.login.confirmEmail.link": "Reenviar email de confirmação",
 
   "auth.register.title": "Criar conta",
   "auth.register.subtitle":
-    "Preencha seus dados. Enviaremos um email para confirmar.",
+    "Preencha seus dados para criar sua conta com este convite.",
   "auth.register.access.title": "Dados de acesso",
   "auth.register.access.subtitle":
     "Esses dados são usados para entrar no sistema",
@@ -83,4 +97,11 @@ export const PT_AUTH_MESSAGES = {
   "auth.register.submitting": "Criando conta...",
   "auth.register.haveAccount": "Já tem uma conta?",
   "auth.register.login": "Entrar",
+  "auth.register.success": "Conta criada. Bem-vindo!",
+  "auth.invitation.missing.title": "Você precisa de um convite",
+  "auth.invitation.missing.description":
+    "As contas são criadas apenas com um link de convite. Peça um ao administrador.",
+  "auth.invitation.invalid.title": "Este link não funciona mais",
+  "auth.invitation.invalid.description":
+    "O convite já foi usado, revogado ou expirou. Peça um novo link ao administrador.",
 } as const
