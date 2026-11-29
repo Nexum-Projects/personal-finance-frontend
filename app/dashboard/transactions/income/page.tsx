@@ -6,13 +6,7 @@ import { findManyCategories } from "@/app/actions/categories"
 import { findManyAccounts } from "@/app/actions/accounts"
 import { parseSearchParams } from "@/utils/parsers/parse-search-params"
 import { TransactionsTable } from "../components/transactions-table"
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { PageContainer } from "@/components/display/containers/page-container"
 import { PageHeader } from "@/components/display/page-header/page-header"
@@ -130,26 +124,18 @@ export default async function TransactionsIncomePage(props: Props) {
         }
       />
 
-      <Card>
-        <CardHeader>
-          <CardTitle>{t("transactions.income.listTitle")}</CardTitle>
-          <CardDescription>
-            {t("transactions.income.listSubtitle")}
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <Suspense fallback={<div>{t("common.loading")}</div>}>
-            <TransactionsTable
-              transactions={transactions}
-              meta={meta}
-              categoryType="INCOME"
-              basePath="/dashboard/transactions/income"
-              categories={categories}
-              accounts={accounts}
-            />
-          </Suspense>
-        </CardContent>
-      </Card>
+      <section aria-label={t("transactions.income.listTitle")}>
+        <Suspense fallback={<div>{t("common.loading")}</div>}>
+          <TransactionsTable
+            transactions={transactions}
+            meta={meta}
+            categoryType="INCOME"
+            basePath="/dashboard/transactions/income"
+            categories={categories}
+            accounts={accounts}
+          />
+        </Suspense>
+      </section>
     </PageContainer>
   )
 }

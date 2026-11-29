@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
-import { cleanup, fireEvent, screen } from "@testing-library/react"
+import { cleanup, fireEvent, screen, within } from "@testing-library/react"
 import type { Transaction } from "@/app/actions/transactions/types"
 import {
   es,
@@ -73,9 +73,11 @@ describe("TransactionsTable", () => {
   it("renderiza transacciones con paginación compacta aunque haya muchas páginas", () => {
     renderTable([transaction("1")])
 
-    expect(screen.getByText("desc-1")).toBeTruthy()
-    expect(screen.getByText("categoria-1")).toBeTruthy()
-    expect(screen.getByText("cuenta-1")).toBeTruthy()
+    const table = within(screen.getByRole("table"))
+    expect(table.getByText("desc-1")).toBeTruthy()
+    expect(table.getByText("categoria-1")).toBeTruthy()
+    expect(table.getByText("cuenta-1")).toBeTruthy()
+    expect(table.getByText(/−Q\s15\.00/)).toBeTruthy()
     expect(screen.getByText("Página 3 de 50")).toBeTruthy()
     expect(screen.queryByRole("button", { name: "50" })).toBeNull()
   })

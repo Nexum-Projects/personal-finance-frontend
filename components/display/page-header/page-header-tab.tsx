@@ -2,36 +2,29 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
-type Props = {
+type Props = Readonly<{
   href: string
   label: string
-}
+}>
 
 export function PageHeaderTab({ href, label }: Props) {
   const pathname = usePathname()
   const isActive = pathname === href
 
   return (
-    <Button
-      asChild
+    <Link
+      href={href}
+      aria-current={isActive ? "page" : undefined}
       className={cn(
-        "transition-colors duration-300",
-        "border-b-1 z-[1] w-fit rounded-b-none",
-        {
-          "border-b-2": isActive,
-        },
-        "text-foreground/60 hover:bg-transparent dark:border-b-zinc-800 dark:text-foreground/70 dark:hover:bg-transparent dark:hover:text-foreground",
-        {
-          "border-b-foreground/15 bg-zinc-100 text-foreground hover:bg-zinc-100 dark:border-b-foreground/15 dark:bg-zinc-800/80 dark:text-foreground hover:dark:bg-zinc-900":
-            isActive,
-        }
+        "inline-flex min-h-10 flex-1 items-center justify-center whitespace-nowrap rounded-[10px] px-4 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        isActive
+          ? "bg-card text-foreground shadow-sm"
+          : "text-muted-foreground hover:text-foreground"
       )}
-      variant="ghost"
     >
-      <Link href={href}>{label}</Link>
-    </Button>
+      {label}
+    </Link>
   )
 }

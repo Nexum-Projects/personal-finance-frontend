@@ -1,12 +1,11 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import { Menu, X } from "lucide-react"
 import { usePathname } from "next/navigation"
 
 import { Sidebar } from "@/components/dashboard/Sidebar"
 import { AdminSidebar } from "@/components/dashboard/AdminSidebar"
-import { Button } from "@/components/ui/button"
+import { MobileNav } from "@/components/dashboard/mobile-nav"
 import { useI18n } from "@/components/i18n/i18n-provider"
 import { UserPreferencesProvider } from "@/components/preferences/user-preferences-provider"
 import type { UserPreferences } from "@/utils/user-preferences"
@@ -14,10 +13,10 @@ import type { UserPreferences } from "@/utils/user-preferences"
 export function DashboardShell({
   children,
   preferences,
-}: {
+}: Readonly<{
   children: React.ReactNode
   preferences: UserPreferences
-}) {
+}>) {
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const pathname = usePathname()
   const isAdminRoute = pathname?.startsWith("/dashboard/admin") ?? false
@@ -53,7 +52,7 @@ export function DashboardShell({
           <button
             type="button"
             aria-label={t("common.close")}
-            className="fixed inset-0 z-40 bg-black/50 lg:hidden"
+            className="fixed inset-0 z-40 bg-foreground/40 lg:hidden"
             onClick={() => setSidebarOpen(false)}
           />
         )}
@@ -75,30 +74,16 @@ export function DashboardShell({
 
         {/* Main content */}
         <div className="flex flex-1 flex-col overflow-hidden">
-          {/* Header con botón hamburguesa */}
-          <header className="sticky top-0 z-30 border-b border-border bg-card px-4 py-3 lg:hidden">
-            <Button
-              ref={menuButtonRef}
-              variant="ghost"
-              size="icon"
-              aria-label={t("nav.menu")}
-              aria-expanded={sidebarOpen}
-              aria-controls="dashboard-sidebar"
-              onClick={() => setSidebarOpen(!sidebarOpen)}
-              className="lg:hidden"
-            >
-              {sidebarOpen ? (
-                <X className="h-6 w-6" />
-              ) : (
-                <Menu className="h-6 w-6" />
-              )}
-            </Button>
-          </header>
-
-          <main className="flex-1 overflow-y-auto bg-background">
+          <main className="flex-1 overflow-y-auto bg-background pb-28 lg:pb-0">
             {children}
           </main>
         </div>
+
+        <MobileNav
+          menuOpen={sidebarOpen}
+          onMenuToggle={() => setSidebarOpen(!sidebarOpen)}
+          menuButtonRef={menuButtonRef}
+        />
       </div>
     </UserPreferencesProvider>
   )

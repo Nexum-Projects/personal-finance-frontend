@@ -4,13 +4,7 @@ import { Plus } from "lucide-react"
 import { findManyAccounts } from "@/app/actions/accounts"
 import { parseSearchParams } from "@/utils/parsers/parse-search-params"
 import { AccountsTable } from "./components/accounts-table"
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { getServerI18n } from "@/utils/i18n/server"
 
@@ -59,7 +53,7 @@ export default async function AccountsPage(props: Props) {
       <div className="p-4 md:p-8">
         <div className="mx-auto max-w-7xl">
           <div className="mb-8">
-            <h1 className="text-3xl font-bold text-foreground">
+            <h1 className="text-[1.625rem] font-semibold tracking-[-0.01em] text-foreground">
               {t("accounts.title")}
             </h1>
             <p className="mt-1 text-muted-foreground">
@@ -86,9 +80,9 @@ export default async function AccountsPage(props: Props) {
   return (
     <div className="p-4 md:p-8">
       <div className="mx-auto max-w-7xl">
-        <div className="mb-8 flex items-center justify-between">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h1 className="text-3xl font-bold text-foreground">
+            <h1 className="text-[1.625rem] font-semibold tracking-[-0.01em] text-foreground">
               {t("accounts.title")}
             </h1>
             <p className="mt-1 text-muted-foreground">
@@ -103,17 +97,11 @@ export default async function AccountsPage(props: Props) {
           </Button>
         </div>
 
-        <Card>
-          <CardHeader>
-            <CardTitle>{t("accounts.listTitle")}</CardTitle>
-            <CardDescription>{t("accounts.listSubtitle")}</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <Suspense fallback={<div>{t("common.loading")}</div>}>
-              <AccountsTable accounts={accounts} meta={meta} />
-            </Suspense>
-          </CardContent>
-        </Card>
+        <section aria-label={t("accounts.listTitle")}>
+          <Suspense fallback={<div>{t("common.loading")}</div>}>
+            <AccountsTable accounts={accounts} meta={meta} />
+          </Suspense>
+        </section>
       </div>
     </div>
   )

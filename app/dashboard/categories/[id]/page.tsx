@@ -88,11 +88,11 @@ export default async function CategoryDetailPage(props: Props) {
           isActive: {
             label: t("categories.detail.status"),
             value: cat.isActive ? (
-              <span className="text-emerald-600 dark:text-emerald-400">
+              <span className="text-success">
                 {t("categories.detail.active")}
               </span>
             ) : (
-              <span className="text-red-600 dark:text-red-400">
+              <span className="text-destructive">
                 {t("categories.detail.inactive")}
               </span>
             ),

@@ -7,11 +7,11 @@ import { usePathname } from "next/navigation"
 import getCurrentUser from "@/app/actions/users/get-current-user"
 import { useI18n } from "@/components/i18n/i18n-provider"
 import {
-  LayoutDashboard,
-  FolderTree,
+  House,
+  Tag,
   Wallet,
-  Calendar,
-  Receipt,
+  BarChart3,
+  List,
   ArrowLeftRight,
   BookOpen,
   Shield,
@@ -26,41 +26,21 @@ const handleLinkClick = (onClose?: () => void) => {
 }
 
 const mainNavigationItems = [
-  {
-    nameKey: "nav.dashboard",
-    href: "/dashboard",
-    icon: LayoutDashboard,
-  },
-  {
-    nameKey: "nav.accounts",
-    href: "/dashboard/accounts",
-    icon: Wallet,
-  },
-  {
-    nameKey: "nav.categories",
-    href: "/dashboard/categories",
-    icon: FolderTree,
-  },
-  {
-    nameKey: "nav.transactions",
-    href: "/dashboard/transactions",
-    icon: Receipt,
-  },
+  { nameKey: "nav.dashboard", href: "/dashboard", icon: House },
+  { nameKey: "nav.accounts", href: "/dashboard/accounts", icon: Wallet },
+  { nameKey: "nav.transactions", href: "/dashboard/transactions", icon: List },
   {
     nameKey: "nav.transfers",
     href: "/dashboard/transfers",
     icon: ArrowLeftRight,
   },
+  { nameKey: "nav.categories", href: "/dashboard/categories", icon: Tag },
   {
     nameKey: "nav.monthlyBudgets",
     href: "/dashboard/monthly-periods",
-    icon: Calendar,
+    icon: BarChart3,
   },
-  {
-    nameKey: "nav.docs",
-    href: "/dashboard/docs",
-    icon: BookOpen,
-  },
+  { nameKey: "nav.docs", href: "/dashboard/docs", icon: BookOpen },
 ]
 
 const adminNavigationItem = {
@@ -69,9 +49,9 @@ const adminNavigationItem = {
   icon: Shield,
 }
 
-interface SidebarProps {
+type SidebarProps = Readonly<{
   onClose?: () => void
-}
+}>
 
 export function Sidebar({ onClose }: SidebarProps) {
   const pathname = usePathname()
@@ -116,25 +96,16 @@ export function Sidebar({ onClose }: SidebarProps) {
     : mainNavigationItems
 
   return (
-    <div className="flex h-[100dvh] w-64 flex-col border-r border-border bg-card">
-      <div className="border-b border-border p-6">
-        <div className="flex items-center gap-3">
-          <Image
-            src="/images/logo_1.png"
-            alt="Nexum Finanzas Personales"
-            width={40}
-            height={40}
-            priority
-            className="h-10 w-10"
-          />
-          <div className="leading-tight">
-            <p className="text-lg font-bold text-foreground">Nexum</p>
-            <p className="text-xs text-muted-foreground">Finanzas Personales</p>
-          </div>
+    <div className="flex h-[100dvh] w-60 flex-col bg-sidebar text-white">
+      <div className="flex items-center gap-2.5 px-5 pb-5 pt-6">
+        <SidebarLogo />
+        <div className="leading-tight">
+          <p className="text-lg font-semibold">Nexum</p>
+          <p className="text-xs text-sidebar-foreground">Finanzas Personales</p>
         </div>
       </div>
 
-      <nav className="flex-1 space-y-1 overflow-y-auto p-4">
+      <nav className="flex-1 space-y-1 overflow-y-auto px-4">
         {navigationItems.map((item) => {
           const Icon = item.icon
           const isActive =
@@ -149,14 +120,10 @@ export function Sidebar({ onClose }: SidebarProps) {
               key={item.href}
               href={item.href}
               onClick={() => handleLinkClick(onClose)}
-              className={cn(
-                "flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors",
-                isActive
-                  ? "bg-primary text-primary-foreground"
-                  : "text-muted-foreground hover:bg-accent hover:text-accent-foreground"
-              )}
+              aria-current={isActive ? "page" : undefined}
+              className={cn(sidebarLinkClass, isActive && sidebarActiveClass)}
             >
-              <Icon className="h-5 w-5" />
+              <Icon className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
               {t(item.nameKey as any)}
             </Link>
           )
@@ -165,5 +132,24 @@ export function Sidebar({ onClose }: SidebarProps) {
 
       <SidebarUserSection onClose={onClose} />
     </div>
+  )
+}
+
+export const sidebarLinkClass =
+  "flex min-h-11 items-center gap-2.5 rounded-xl px-3 text-sm font-medium text-sidebar-foreground transition-colors hover:bg-sidebar-accent hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+export const sidebarActiveClass = "bg-sidebar-accent text-white"
+
+export function SidebarLogo() {
+  return (
+    <span className="grid h-[34px] w-[34px] shrink-0 place-items-center rounded-[10px] bg-brand">
+      <Image
+        src="/images/logo_1.png"
+        alt="Nexum Finanzas Personales"
+        width={22}
+        height={20}
+        priority
+        className="h-5 w-auto"
+      />
+    </span>
   )
 }

@@ -127,11 +127,11 @@ export function MonthlyBudgetsTable({
                     </TableCell>
                     <TableCell>
                       {budget.isActive ? (
-                        <span className="text-emerald-600 dark:text-emerald-400">
+                        <span className="text-success">
                           {t("monthlyPeriods.budgets.status.active")}
                         </span>
                       ) : (
-                        <span className="text-red-600 dark:text-red-400">
+                        <span className="text-destructive">
                           {t("monthlyPeriods.budgets.status.inactive")}
                         </span>
                       )}

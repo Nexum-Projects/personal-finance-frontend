@@ -27,7 +27,7 @@ export function TablePagination({
   const { t } = useI18n()
 
   return (
-    <div className="flex items-center justify-between">
+    <div className="flex flex-col-reverse items-center justify-between gap-3 sm:flex-row">
       <div className="text-sm text-muted-foreground">
         {t("pagination.showing", {
           from: itemCount > 0 ? (currentPage - 1) * limit + 1 : 0,

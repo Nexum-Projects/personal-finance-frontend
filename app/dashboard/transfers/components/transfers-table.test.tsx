@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
-import { cleanup, fireEvent, screen } from "@testing-library/react"
+import { cleanup, fireEvent, screen, within } from "@testing-library/react"
 import type { Transfer } from "@/app/actions/transfers"
 import {
   es,
@@ -57,9 +57,15 @@ describe("TransfersTable", () => {
   it("renderiza transferencias con paginación compacta aunque haya muchas páginas", () => {
     renderTable([transfer("1"), transfer("2", "no-es-fecha")])
 
-    expect(screen.getByText("origen-1")).toBeTruthy()
-    expect(screen.getByText("destino-1")).toBeTruthy()
-    expect(screen.getByText("no-es-fecha")).toBeTruthy()
+    const table = within(screen.getByRole("table"))
+    expect(table.getByText("origen-1")).toBeTruthy()
+    expect(table.getByText("destino-1")).toBeTruthy()
+    expect(table.getByText("no-es-fecha")).toBeTruthy()
+    // Lista móvil: misma información sin scroll horizontal.
+    const list = within(screen.getByRole("list"))
+    expect(list.getAllByRole("listitem")).toHaveLength(2)
+    expect(list.getByText("desc-2")).toBeTruthy()
+    expect(list.getAllByText("16/10/2026")).toHaveLength(2)
     expect(screen.getByText("Página 3 de 50")).toBeTruthy()
     expect(screen.queryByRole("button", { name: "50" })).toBeNull()
   })

@@ -2,7 +2,7 @@
 
 import type { PropsWithChildren, HTMLAttributeAnchorTarget } from "react"
 import Link from "next/link"
-import { MoreVertical } from "lucide-react"
+import { MoreHorizontal } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
@@ -70,13 +70,13 @@ export function DataTableRowActions({ children }: PropsWithChildren) {
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button
-          variant="ghost"
+          variant="secondary"
           size="icon"
-          className="h-8 w-8"
+          className="h-9 w-9 hover:bg-border"
           id="row-actions"
         >
           <span className="sr-only">Abrir menú</span>
-          <MoreVertical className="h-4 w-4" />
+          <MoreHorizontal className="h-4 w-4" />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">{children}</DropdownMenuContent>

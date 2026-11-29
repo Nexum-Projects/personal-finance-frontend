@@ -69,8 +69,8 @@ export function TransactionsFilters({
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <Button className="w-full md:w-fit" variant="outline">
-          <Filter className="h-4 w-4" />
+        <Button className="flex-1 sm:flex-none" variant="outline">
+          <Filter className="mr-2 h-4 w-4" />
           {t("filters.button")}
           {activeFiltersCount > 0 && (
             <>

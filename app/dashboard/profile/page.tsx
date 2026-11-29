@@ -95,11 +95,9 @@ export default async function ProfilePage() {
           isActive: {
             label: t("profile.fields.status"),
             value: user.isActive ? (
-              <span className="text-emerald-600 dark:text-emerald-400">
-                {t("profile.status.active")}
-              </span>
+              <span className="text-success">{t("profile.status.active")}</span>
             ) : (
-              <span className="text-red-600 dark:text-red-400">
+              <span className="text-destructive">
                 {t("profile.status.inactive")}
               </span>
             ),

@@ -62,7 +62,7 @@ export function PageHeader({
           {backTo && (
             <Button
               asChild
-              className="w-fit text-primary hover:bg-primary/10 hover:text-primary dark:hover:bg-primary/20"
+              className="w-fit text-primary hover:bg-primary/10 hover:text-primary"
               size="sm"
               variant="ghost"
             >
@@ -72,7 +72,10 @@ export function PageHeader({
               </Link>
             </Button>
           )}
-          <Typography className="font-medium leading-10" variant="h1">
+          <Typography
+            className="text-[1.625rem] leading-tight tracking-[-0.01em]"
+            variant="h1"
+          >
             {title}
           </Typography>
           {description && (
@@ -163,19 +166,13 @@ export function PageHeader({
         )}
       >
         {tabs && (
-          <div className="flex h-fit w-full min-w-0 max-w-[calc(100vw-2rem)] gap-0 overflow-x-auto xl:max-w-[calc(100vw-var(--sidebar-width,256px)-2rem)]">
+          <nav className="flex h-fit w-full min-w-0 gap-1 overflow-x-auto rounded-[14px] bg-secondary p-1 sm:w-fit sm:min-w-[330px]">
             {Object.entries(tabs).map(([key, tab]) => (
               <PageHeaderTab key={key} {...tab} />
             ))}
-          </div>
+          </nav>
         )}
-        {!hideSeparator && (
-          <Separator
-            className={cn("dark:bg-zinc-800", {
-              "-mt-px": !!tabs,
-            })}
-          />
-        )}
+        {!tabs && !hideSeparator && <Separator />}
       </div>
     </header>
   )

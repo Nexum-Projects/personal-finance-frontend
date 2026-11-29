@@ -1,15 +1,9 @@
 "use client"
 
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table"
+import { SearchInput } from "@/components/display/search-input"
+import { SortBar } from "@/components/display/sort-bar"
+import { AccountTypeIcon } from "@/components/display/list-avatar"
+import { cn } from "@/lib/utils"
 import type { Account } from "@/app/actions/transactions/types"
 import { AccountsRowActions } from "./accounts-row-actions"
 import { AccountsExportAction } from "./accounts-export-action"
@@ -23,6 +17,12 @@ import { useTableSearchParams } from "@/hooks/use-table-search-params"
 import { formatDateTime } from "@/utils/helpers/format-date-time"
 
 type SortField = "name" | "accountType" | "currentBalanceCents" | "updatedAt"
+const SORT_FIELDS: SortField[] = [
+  "name",
+  "accountType",
+  "currentBalanceCents",
+  "updatedAt",
+]
 
 interface AccountsTableProps {
   accounts: Account[]
@@ -53,105 +53,67 @@ export function AccountsTable({
 
   return (
     <div className="space-y-4">
-      {/* Search Bar and Filters */}
-      <div className="flex items-center gap-4">
-        <div className="w-1/4">
-          <Input
-            placeholder={t("accounts.searchPlaceholder")}
-            value={search}
-            onChange={(e) => handleSearch(e.target.value)}
-            className="w-full"
-          />
-        </div>
+      <div className="flex flex-wrap items-center gap-2">
+        <SearchInput
+          placeholder={t("accounts.searchPlaceholder")}
+          value={search}
+          onChange={(e) => handleSearch(e.target.value)}
+        />
         <AccountsFilters />
         <AccountsExportAction />
       </div>
 
-      {/* Table */}
-      <div className="rounded-md border">
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>
-                <Button
-                  variant="ghost"
-                  onClick={() => handleSort("name")}
-                  className="h-8 px-2 lg:px-3"
-                >
-                  {t("accounts.table.name")}
-                  {getSortIcon("name")}
-                </Button>
-              </TableHead>
-              <TableHead>
-                <Button
-                  variant="ghost"
-                  onClick={() => handleSort("accountType")}
-                  className="h-8 px-2 lg:px-3"
-                >
-                  {t("accounts.table.type")}
-                  {getSortIcon("accountType")}
-                </Button>
-              </TableHead>
-              <TableHead>
-                <Button
-                  variant="ghost"
-                  onClick={() => handleSort("currentBalanceCents")}
-                  className="h-8 px-2 lg:px-3"
-                >
-                  {t("accounts.table.balance")}
-                  {getSortIcon("currentBalanceCents")}
-                </Button>
-              </TableHead>
-              <TableHead>
-                <Button
-                  variant="ghost"
-                  onClick={() => handleSort("updatedAt")}
-                  className="h-8 px-2 lg:px-3"
-                >
-                  {t("accounts.table.updatedAt")}
-                  {getSortIcon("updatedAt")}
-                </Button>
-              </TableHead>
-              <TableHead className="w-16 text-center">
-                {t("accounts.table.actions")}
-              </TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {accounts.length === 0 ? (
-              <TableRow>
-                <TableCell colSpan={5} className="h-24 text-center">
-                  {t("accounts.table.empty")}
-                </TableCell>
-              </TableRow>
-            ) : (
-              accounts.map((account) => (
-                <TableRow key={account.id}>
-                  <TableCell className="font-medium">{account.name}</TableCell>
-                  <TableCell>
-                    {humanizeAccountType(
-                      account.accountType,
-                      preferredLanguage
-                    )}
-                  </TableCell>
-                  <TableCell>
-                    {formatAmount(
-                      account.currentBalanceCents,
-                      preferredCurrency
-                    )}
-                  </TableCell>
-                  <TableCell>
-                    {formatDateTime(account.updatedAt, locale, timeZoneIana)}
-                  </TableCell>
-                  <TableCell className="text-center">
-                    <AccountsRowActions account={account} />
-                  </TableCell>
-                </TableRow>
-              ))
-            )}
-          </TableBody>
-        </Table>
-      </div>
+      <SortBar
+        fields={SORT_FIELDS}
+        labels={{
+          name: t("accounts.table.name"),
+          accountType: t("accounts.table.type"),
+          currentBalanceCents: t("accounts.table.balance"),
+          updatedAt: t("accounts.table.updatedAt"),
+        }}
+        onSort={handleSort}
+        sortIcon={getSortIcon}
+      />
+
+      {accounts.length === 0 ? (
+        <p className="rounded-2xl border bg-card px-4 py-10 text-center text-muted-foreground">
+          {t("accounts.table.empty")}
+        </p>
+      ) : (
+        <ul className="grid gap-3 sm:grid-cols-[repeat(auto-fill,minmax(230px,1fr))]">
+          {accounts.map((account) => (
+            <li
+              key={account.id}
+              className="grid grid-cols-[auto_minmax(0,1fr)_auto_auto] items-center gap-3 rounded-3xl border bg-card p-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-y-3.5"
+            >
+              <AccountTypeIcon accountType={account.accountType} />
+              <div className="min-w-0 sm:order-3 sm:col-span-2">
+                <p className="truncate font-semibold">{account.name}</p>
+                <p className="truncate text-xs text-muted-foreground">
+                  {humanizeAccountType(account.accountType, preferredLanguage)}
+                </p>
+              </div>
+              <p
+                className={cn(
+                  "whitespace-nowrap text-right font-semibold tabular-nums sm:order-4 sm:col-span-2 sm:text-left sm:text-[1.375rem]",
+                  account.currentBalanceCents < 0 && "text-destructive"
+                )}
+              >
+                {formatAmount(account.currentBalanceCents, preferredCurrency)}
+              </p>
+              <div className="sm:order-2 sm:justify-self-end">
+                <AccountsRowActions account={account} />
+              </div>
+              <p className="hidden text-xs text-muted-foreground sm:order-5 sm:col-span-2 sm:block">
+                {t("accounts.table.updatedAt")}:{" "}
+                <span>
+                  {formatDateTime(account.updatedAt, locale, timeZoneIana)}
+                </span>
+              </p>
+            </li>
+          ))}
+        </ul>
+      )}
 
       <TablePagination
         currentPage={currentPage}

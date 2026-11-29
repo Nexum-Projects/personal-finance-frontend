@@ -1,5 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
-import { cleanup, fireEvent, render, screen } from "@testing-library/react"
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from "@testing-library/react"
 import { I18nProvider } from "@/components/i18n/i18n-provider"
 import { UserPreferencesProvider } from "@/components/preferences/user-preferences-provider"
 import { ES_MESSAGES } from "@/utils/i18n/messages"
@@ -90,9 +96,15 @@ describe("AllTransactionsTable", () => {
   it("renderiza ingresos y gastos con paginación compacta aunque haya muchas páginas", () => {
     renderTable([transaction("1", "INCOME"), transaction("2", "EXPENSE")])
 
-    expect(screen.getByText("desc-1")).toBeTruthy()
-    expect(screen.getByText("Ingreso")).toBeTruthy()
-    expect(screen.getByText("Gasto")).toBeTruthy()
+    const table = within(screen.getByRole("table"))
+    expect(table.getByText("desc-1")).toBeTruthy()
+    expect(table.getByText(/\+Q\s15\.00/).textContent).toContain("Ingreso")
+    expect(table.getByText(/−Q\s15\.00/).textContent).toContain("Gasto")
+
+    // Móvil: agrupadas por día, con el total del día (+15 − 15 = 0).
+    const day = within(screen.getByRole("region", { name: "16 oct" }))
+    expect(day.getAllByRole("listitem")).toHaveLength(2)
+    expect(day.getByText(/^Q\s0\.00$/)).toBeTruthy()
     expect(screen.getByText("Página 3 de 50")).toBeTruthy()
     expect(screen.queryByRole("button", { name: "50" })).toBeNull()
   })

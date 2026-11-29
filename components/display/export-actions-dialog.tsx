@@ -79,7 +79,7 @@ export function ExportActionsDialog({
   return (
     <Dialog onOpenChange={onOpenChange}>
       <DialogTrigger asChild>
-        <Button className="w-full md:w-fit" variant="outline">
+        <Button className="flex-1 sm:flex-none" variant="outline">
           <Download className="mr-2 h-4 w-4" />
           {t("export.title")}
         </Button>
@@ -224,8 +224,8 @@ export function ExportActionsDialog({
                   className={cn(
                     "bg-surface grid h-32 cursor-pointer place-items-center content-center gap-2 rounded-lg border text-muted-foreground transition-colors duration-500",
                     isPDF
-                      ? "hover:border-rose-600/30 hover:bg-rose-600/10 hover:text-rose-600 dark:hover:border-rose-500/30 dark:hover:bg-rose-600/10 dark:hover:text-rose-400"
-                      : "hover:border-green-600/30 hover:bg-green-600/10 hover:text-green-600 dark:hover:border-green-600/30 dark:hover:bg-green-600/10 dark:hover:text-green-500"
+                      ? "hover:border-rose-600/30 hover:bg-rose-600/10 hover:text-rose-600"
+                      : "hover:border-green-600/30 hover:bg-green-600/10 hover:text-green-600"
                   )}
                   disabled={disabled}
                   type="button"

@@ -91,7 +91,7 @@ export function ConfirmEmailRequestClient({ defaultEmail }: Props) {
               width={320}
               height={140}
               priority
-              className="h-auto w-auto"
+              className="h-auto w-auto invert"
             />
           </div>
           <CardTitle className="text-center text-xl font-bold">

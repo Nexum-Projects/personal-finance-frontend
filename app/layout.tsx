@@ -37,7 +37,7 @@ export default async function RootLayout({
   const messages = getPublicMessages(language)
 
   return (
-    <html lang={language.toLowerCase()} className="dark">
+    <html lang={language.toLowerCase()}>
       <body className={inter.className}>
         <ServiceWorkerCleanup />
         <I18nProvider language={language} messages={messages}>
