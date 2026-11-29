@@ -42,8 +42,8 @@ export function CategoryBreakdownChart({
   const total = sorted.reduce((sum, entry) => sum + entry.totalAmountCents, 0)
   const money = (cents: number) =>
     formatAmount(cents, preferredCurrency, locale)
-  const percent = new Intl.NumberFormat(locale, {
-    style: "percent",
+  // style "percent" spaces the sign differently per ICU (Node vs browser) and breaks hydration.
+  const percentNumber = new Intl.NumberFormat(locale, {
     maximumFractionDigits: 1,
   })
 
@@ -76,7 +76,7 @@ export function CategoryBreakdownChart({
                 />
               </div>
               <span className="whitespace-nowrap text-xs tabular-nums text-muted-foreground">
-                {percent.format(entry.percentage / 100)} ·{" "}
+                {percentNumber.format(entry.percentage)}% ·{" "}
                 {t("common.transactionsCount", {
                   count: entry.transactionCount,
                 })}
