@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect, useTransition } from "react"
+import { useState, useEffect } from "react"
 import {
   Card,
   CardContent,
@@ -8,18 +8,8 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select"
-import { Label } from "@/components/ui/label"
 import { DateRangePicker } from "./date-range-picker"
-import { TrendsChart } from "./trends-chart"
-import { CategoryPieChart } from "./pie-chart"
-import { AccountBalancePieChart } from "./account-balance-pie-chart"
+import { DashboardCharts } from "./dashboard-charts"
 import { MonthlyPeriodsAnalyticsTable } from "./monthly-periods-analytics-table"
 import {
   getAnalyticsSummary,
@@ -69,7 +59,7 @@ export function DashboardContent({
 }: DashboardContentProps) {
   const { preferredCurrency, timeZoneIana } = useUserPreferences()
   const { t } = useI18n()
-  const [isPending, startTransition] = useTransition()
+  const [isLoadingCharts, setIsLoadingCharts] = useState(false)
   const [summary, setSummary] = useState<AnalyticsSummary | null>(
     initialSummary
   )
@@ -120,8 +110,11 @@ export function DashboardContent({
     "day"
   )
 
-  const loadData = () => {
-    startTransition(async () => {
+  useEffect(() => {
+    let active = true
+    setIsLoadingCharts(true)
+
+    async function loadData() {
       try {
         const [
           summaryResult,
@@ -149,6 +142,8 @@ export function DashboardContent({
           }),
           getAccountBalanceBreakdown(),
         ])
+
+        if (!active) return
 
         if (summaryResult.status === "success") {
           setSummary(summaryResult.data)
@@ -236,16 +231,19 @@ export function DashboardContent({
           })
         }
       } catch (error) {
+        if (!active) return
         console.error("Error inesperado al cargar datos del dashboard:", error)
         toast.error(t("dashboard.errors.load"))
+      } finally {
+        if (active) setIsLoadingCharts(false)
       }
-    })
-  }
+    }
 
-  useEffect(() => {
-    loadData()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [dateRange.startDate, dateRange.endDate, groupBy])
+    void loadData()
+    return () => {
+      active = false
+    }
+  }, [dateRange.startDate, dateRange.endDate, groupBy, t])
 
   const handleStartDateChange = (date: string) => {
     setDateRange((prev) => ({ ...prev, startDate: date }))
@@ -428,117 +426,15 @@ export function DashboardContent({
         </Card>
       </div>
 
-      {/* Gráficas */}
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <Card className="col-span-1 lg:col-span-2">
-          <CardHeader>
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-              <div>
-                <CardTitle>{t("dashboard.trends.title")}</CardTitle>
-                <CardDescription>
-                  {t("dashboard.trends.subtitle")}
-                </CardDescription>
-              </div>
-              <div className="flex items-center gap-2">
-                <Label htmlFor="groupBy" className="whitespace-nowrap text-sm">
-                  {t("dashboard.trends.groupBy")}
-                </Label>
-                <Select
-                  value={groupBy}
-                  onValueChange={(value: "day" | "week" | "month" | "year") =>
-                    setGroupBy(value)
-                  }
-                >
-                  <SelectTrigger id="groupBy" className="w-[140px]">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="day">
-                      {t("dashboard.trends.groupBy.day")}
-                    </SelectItem>
-                    <SelectItem value="week">
-                      {t("dashboard.trends.groupBy.week")}
-                    </SelectItem>
-                    <SelectItem value="month">
-                      {t("dashboard.trends.groupBy.month")}
-                    </SelectItem>
-                    <SelectItem value="year">
-                      {t("dashboard.trends.groupBy.year")}
-                    </SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-            </div>
-          </CardHeader>
-          <CardContent>
-            {isPending ? (
-              <div className="flex h-[350px] items-center justify-center text-muted-foreground">
-                {t("common.loading")}
-              </div>
-            ) : trends.length === 0 ? (
-              <div className="flex h-[350px] items-center justify-center text-muted-foreground">
-                {t("dashboard.trends.noData")}
-              </div>
-            ) : (
-              <TrendsChart data={trends} />
-            )}
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <CardTitle>{t("dashboard.pies.expensesByCategory")}</CardTitle>
-            <CardDescription>
-              {t("dashboard.pies.expensesByCategory.subtitle")}
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            {isPending ? (
-              <div className="flex h-[350px] items-center justify-center text-muted-foreground">
-                {t("common.loading")}
-              </div>
-            ) : (
-              <CategoryPieChart data={expenseCategories} title="" />
-            )}
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <CardTitle>{t("dashboard.pies.incomeByCategory")}</CardTitle>
-            <CardDescription>
-              {t("dashboard.pies.incomeByCategory.subtitle")}
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            {isPending ? (
-              <div className="flex h-[350px] items-center justify-center text-muted-foreground">
-                {t("common.loading")}
-              </div>
-            ) : (
-              <CategoryPieChart data={incomeCategories} title="" />
-            )}
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <CardTitle>{t("dashboard.pies.balanceByAccount")}</CardTitle>
-            <CardDescription>
-              {t("dashboard.pies.balanceByAccount.subtitle")}
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            {isPending ? (
-              <div className="flex h-[350px] items-center justify-center text-muted-foreground">
-                {t("common.loading")}
-              </div>
-            ) : (
-              <AccountBalancePieChart data={accountBalanceBreakdown} title="" />
-            )}
-          </CardContent>
-        </Card>
-      </div>
+      <DashboardCharts
+        trends={trends}
+        expenses={expenseCategories}
+        income={incomeCategories}
+        accounts={accountBalanceBreakdown}
+        groupBy={groupBy}
+        onGroupChange={setGroupBy}
+        loading={isLoadingCharts}
+      />
 
       <Card>
         <CardHeader className="flex flex-row items-start gap-3 space-y-0 p-4 sm:p-6">

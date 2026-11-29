@@ -7,7 +7,7 @@ import type { TrendData, AnalyticsParams } from "./types"
 
 export default async function getTrends(
   params?: AnalyticsParams
-): Promise<ActionResponse<TrendData[]>> {
+): ActionResponse<TrendData[]> {
   try {
     const queryParams = new URLSearchParams()
 
