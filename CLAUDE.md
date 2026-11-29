@@ -16,6 +16,9 @@ API mediante Server Actions (`app/actions/*`, axios en `app/actions/baseAxios.ts
 - `app/dashboard/savings-goals/` — metas de ahorro: tarjetas con avance y proyección
   (calculados en el API), filtro por estado, cumplir/cancelar/eliminar y formulario
   con cuentas vinculadas. El Inicio muestra las 3 metas activas de mayor prioridad.
+- `app/dashboard/monthly-periods/template/` — plantilla de presupuesto mensual: categorías
+  y montos con los que el API crea solo el periodo del mes al listar periodos o abrir el
+  Inicio. «Guardar como plantilla» está en el detalle de cada periodo.
 - `utils/env.ts` — variables de entorno.
 - i18n: textos vía `t("…")`; no hardcodear strings en la UI.
 

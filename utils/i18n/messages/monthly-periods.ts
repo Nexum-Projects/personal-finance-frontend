@@ -163,6 +163,39 @@ export const ES_MONTHLY_PERIODS_MESSAGES = {
   "monthlyPeriods.budgets.form.budgeted.label": "Monto Presupuestado",
   "monthlyPeriods.budgets.form.budgeted.desc":
     "Ingresa el monto presupuestado (debe ser mayor a 0)",
+  "monthlyPeriods.template.action": "Plantilla",
+  "monthlyPeriods.template.title": "Plantilla de presupuesto",
+  "monthlyPeriods.template.subtitle":
+    "Al empezar cada mes, su presupuesto se crea solo con estas categorías y montos.",
+  "monthlyPeriods.template.sectionTitle": "Categorías y montos",
+  "monthlyPeriods.template.sectionDesc":
+    "Cambiar la plantilla no modifica los meses que ya existen.",
+  "monthlyPeriods.template.initialSaving.label": "Ahorro inicial (opcional)",
+  "monthlyPeriods.template.initialSaving.desc":
+    "Ahorro inicial de cada mes nuevo, en {currency}.",
+  "monthlyPeriods.template.addItem": "Agregar categoría",
+  "monthlyPeriods.template.removeItem": "Quitar categoría",
+  "monthlyPeriods.template.inactive":
+    "Estas categorías ya no están activas y no se aplicarán. Al guardar, se quitan de la plantilla: {names}",
+  "monthlyPeriods.template.empty":
+    "Aún no tienes plantilla. Agrega tus categorías aquí o usa «Guardar como plantilla» en un mes ya armado.",
+  "monthlyPeriods.template.delete": "Eliminar plantilla",
+  "monthlyPeriods.template.confirmDelete.title": "¿Eliminar la plantilla?",
+  "monthlyPeriods.template.confirmDelete.description":
+    "Los meses nuevos ya no se crearán solos. Los meses que ya existen no cambian.",
+  "monthlyPeriods.template.confirmDelete.confirm": "Eliminar",
+  "monthlyPeriods.template.saveFromPeriod": "Guardar como plantilla",
+  "monthlyPeriods.template.confirmFromPeriod.title":
+    "¿Guardar este mes como plantilla?",
+  "monthlyPeriods.template.confirmFromPeriod.description":
+    "Sus presupuestos y su ahorro inicial reemplazan la plantilla actual, si tienes una. Los meses nuevos se crearán con ellos.",
+  "monthlyPeriods.template.confirmFromPeriod.confirm": "Guardar",
+  "monthlyPeriods.template.toast.saved": "Plantilla guardada",
+  "monthlyPeriods.template.toast.deleted": "Plantilla eliminada",
+  "monthlyPeriods.template.errorSave": "No se pudo guardar la plantilla",
+  "monthlyPeriods.template.errorDelete": "No se pudo eliminar la plantilla",
+  "monthlyPeriods.template.errorLoad":
+    "Por ahora no podemos mostrar tu plantilla. Inténtalo de nuevo en unos minutos.",
 } as const
 
 export const EN_MONTHLY_PERIODS_MESSAGES = {
@@ -322,6 +355,39 @@ export const EN_MONTHLY_PERIODS_MESSAGES = {
   "monthlyPeriods.budgets.form.budgeted.label": "Budgeted amount",
   "monthlyPeriods.budgets.form.budgeted.desc":
     "Enter the budgeted amount (must be greater than 0)",
+  "monthlyPeriods.template.action": "Template",
+  "monthlyPeriods.template.title": "Budget template",
+  "monthlyPeriods.template.subtitle":
+    "When each month starts, its budget is created automatically with these categories and amounts.",
+  "monthlyPeriods.template.sectionTitle": "Categories and amounts",
+  "monthlyPeriods.template.sectionDesc":
+    "Changing the template does not modify existing months.",
+  "monthlyPeriods.template.initialSaving.label": "Initial saving (optional)",
+  "monthlyPeriods.template.initialSaving.desc":
+    "Initial saving of each new month, in {currency}.",
+  "monthlyPeriods.template.addItem": "Add category",
+  "monthlyPeriods.template.removeItem": "Remove category",
+  "monthlyPeriods.template.inactive":
+    "These categories are no longer active and will not be applied. Saving removes them from the template: {names}",
+  "monthlyPeriods.template.empty":
+    "You don't have a template yet. Add your categories here or use “Save as template” on a month you already set up.",
+  "monthlyPeriods.template.delete": "Delete template",
+  "monthlyPeriods.template.confirmDelete.title": "Delete the template?",
+  "monthlyPeriods.template.confirmDelete.description":
+    "New months will no longer be created automatically. Existing months do not change.",
+  "monthlyPeriods.template.confirmDelete.confirm": "Delete",
+  "monthlyPeriods.template.saveFromPeriod": "Save as template",
+  "monthlyPeriods.template.confirmFromPeriod.title":
+    "Save this month as the template?",
+  "monthlyPeriods.template.confirmFromPeriod.description":
+    "Its budgets and initial saving replace your current template, if any. New months will be created with them.",
+  "monthlyPeriods.template.confirmFromPeriod.confirm": "Save",
+  "monthlyPeriods.template.toast.saved": "Template saved",
+  "monthlyPeriods.template.toast.deleted": "Template deleted",
+  "monthlyPeriods.template.errorSave": "The template could not be saved",
+  "monthlyPeriods.template.errorDelete": "The template could not be deleted",
+  "monthlyPeriods.template.errorLoad":
+    "We can't show your template right now. Please try again in a few minutes.",
 } as const
 
 export const PT_MONTHLY_PERIODS_MESSAGES = {
@@ -483,4 +549,37 @@ export const PT_MONTHLY_PERIODS_MESSAGES = {
   "monthlyPeriods.budgets.form.budgeted.label": "Valor orçado",
   "monthlyPeriods.budgets.form.budgeted.desc":
     "Informe o valor orçado (deve ser maior que 0)",
+  "monthlyPeriods.template.action": "Modelo",
+  "monthlyPeriods.template.title": "Modelo de orçamento",
+  "monthlyPeriods.template.subtitle":
+    "No início de cada mês, o orçamento é criado automaticamente com estas categorias e valores.",
+  "monthlyPeriods.template.sectionTitle": "Categorias e valores",
+  "monthlyPeriods.template.sectionDesc":
+    "Alterar o modelo não modifica os meses existentes.",
+  "monthlyPeriods.template.initialSaving.label": "Poupança inicial (opcional)",
+  "monthlyPeriods.template.initialSaving.desc":
+    "Poupança inicial de cada mês novo, em {currency}.",
+  "monthlyPeriods.template.addItem": "Adicionar categoria",
+  "monthlyPeriods.template.removeItem": "Remover categoria",
+  "monthlyPeriods.template.inactive":
+    "Estas categorias não estão mais ativas e não serão aplicadas. Ao salvar, saem do modelo: {names}",
+  "monthlyPeriods.template.empty":
+    "Você ainda não tem um modelo. Adicione suas categorias aqui ou use “Salvar como modelo” em um mês já montado.",
+  "monthlyPeriods.template.delete": "Excluir modelo",
+  "monthlyPeriods.template.confirmDelete.title": "Excluir o modelo?",
+  "monthlyPeriods.template.confirmDelete.description":
+    "Os meses novos não serão mais criados automaticamente. Os meses existentes não mudam.",
+  "monthlyPeriods.template.confirmDelete.confirm": "Excluir",
+  "monthlyPeriods.template.saveFromPeriod": "Salvar como modelo",
+  "monthlyPeriods.template.confirmFromPeriod.title":
+    "Salvar este mês como modelo?",
+  "monthlyPeriods.template.confirmFromPeriod.description":
+    "Seus orçamentos e sua poupança inicial substituem o modelo atual, se houver. Os meses novos serão criados com eles.",
+  "monthlyPeriods.template.confirmFromPeriod.confirm": "Salvar",
+  "monthlyPeriods.template.toast.saved": "Modelo salvo",
+  "monthlyPeriods.template.toast.deleted": "Modelo excluído",
+  "monthlyPeriods.template.errorSave": "Não foi possível salvar o modelo",
+  "monthlyPeriods.template.errorDelete": "Não foi possível excluir o modelo",
+  "monthlyPeriods.template.errorLoad":
+    "No momento não conseguimos mostrar seu modelo. Tente novamente em alguns minutos.",
 } as const

@@ -103,6 +103,8 @@ const modules = import.meta.glob<Record<string, unknown>>(
     "!./auth/logout.ts",
     "!./users/get-current-user.ts",
     "!./users/normalize-user-from-api.ts",
+    // Un 404 significa «sin plantilla» y devuelve `null`: lo cubre su propio test.
+    "!./budget-templates/queries.ts",
   ],
   { eager: true }
 )
