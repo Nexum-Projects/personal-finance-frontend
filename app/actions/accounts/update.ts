@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache"
 import baseAxios from "../baseAxios"
 import { ActionResponse } from "../types"
 import type { Account } from "../transactions/types"
-import type { AccountFormValues } from "./schema"
+import { creditCardPayload, type AccountFormValues } from "./schema"
 
 export default async function updateAccount(
   accountId: string,
@@ -17,6 +17,7 @@ export default async function updateAccount(
       {
         name: input.name,
         accountType: input.accountType,
+        ...creditCardPayload(input),
       }
     )
 

@@ -5,8 +5,13 @@ import { PageHeader } from "@/components/display/page-header/page-header"
 import { NewTransferForm } from "../components/new-transfer-form"
 import { getServerI18n } from "@/utils/i18n/server"
 
-export default async function NewTransferPage() {
+type Props = Readonly<{
+  searchParams: Promise<{ toAccountId?: string }>
+}>
+
+export default async function NewTransferPage(props: Props) {
   const { t } = await getServerI18n()
+  const { toAccountId } = await props.searchParams
   // Obtener todas las cuentas para los selectores
   const accountsResult = await findManyAccounts({
     page: 1,
@@ -48,7 +53,15 @@ export default async function NewTransferPage() {
         }}
         title={t("transfers.newTitle")}
       />
-      <NewTransferForm accounts={accounts} backToHref="/dashboard/transfers" />
+      <NewTransferForm
+        accounts={accounts}
+        backToHref="/dashboard/transfers"
+        defaultToAccountId={
+          accounts.some((account) => account.id === toAccountId)
+            ? toAccountId
+            : undefined
+        }
+      />
     </PageContainer>
   )
 }

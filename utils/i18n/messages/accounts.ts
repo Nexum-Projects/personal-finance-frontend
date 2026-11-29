@@ -37,6 +37,15 @@ export const ES_ACCOUNTS_MESSAGES = {
   "accounts.form.initialBalance.label": "Balance inicial",
   "accounts.form.initialBalance.desc":
     "Opcional. No permite valores negativos.",
+  "accounts.form.currentDebt.label": "Deuda actual",
+  "accounts.form.currentDebt.desc":
+    "Opcional. Lo que debes hoy en la tarjeta; se guarda como saldo negativo.",
+  "accounts.form.creditLimit.label": "Límite de crédito",
+  "accounts.form.creditLimit.desc":
+    "Opcional. Con límite puedes gastar hasta tu saldo más el límite.",
+  "accounts.form.statementDay.label": "Día de corte",
+  "accounts.form.paymentDueDay.label": "Día de pago",
+  "accounts.form.day.desc": "Opcional. Día del mes, de 1 a 31.",
   "accounts.actions.view": "Ver cuenta",
   "accounts.actions.edit": "Editar cuenta",
   "accounts.actions.deactivate": "Desactivar cuenta",
@@ -94,6 +103,15 @@ export const EN_ACCOUNTS_MESSAGES = {
   "accounts.form.initialBalance.label": "Initial balance",
   "accounts.form.initialBalance.desc":
     "Optional. Negative values are not allowed.",
+  "accounts.form.currentDebt.label": "Current debt",
+  "accounts.form.currentDebt.desc":
+    "Optional. What you owe on the card today; it is stored as a negative balance.",
+  "accounts.form.creditLimit.label": "Credit limit",
+  "accounts.form.creditLimit.desc":
+    "Optional. With a limit you can spend up to your balance plus the limit.",
+  "accounts.form.statementDay.label": "Statement day",
+  "accounts.form.paymentDueDay.label": "Payment due day",
+  "accounts.form.day.desc": "Optional. Day of the month, from 1 to 31.",
   "accounts.actions.view": "View account",
   "accounts.actions.edit": "Edit account",
   "accounts.actions.deactivate": "Deactivate account",
@@ -150,6 +168,15 @@ export const PT_ACCOUNTS_MESSAGES = {
   "accounts.form.initialBalance.label": "Saldo inicial",
   "accounts.form.initialBalance.desc":
     "Opcional. Não permite valores negativos.",
+  "accounts.form.currentDebt.label": "Dívida atual",
+  "accounts.form.currentDebt.desc":
+    "Opcional. O que você deve hoje no cartão; é salvo como saldo negativo.",
+  "accounts.form.creditLimit.label": "Limite de crédito",
+  "accounts.form.creditLimit.desc":
+    "Opcional. Com limite você pode gastar até o saldo mais o limite.",
+  "accounts.form.statementDay.label": "Dia de fechamento",
+  "accounts.form.paymentDueDay.label": "Dia de vencimento",
+  "accounts.form.day.desc": "Opcional. Dia do mês, de 1 a 31.",
   "accounts.actions.view": "Ver conta",
   "accounts.actions.edit": "Editar conta",
   "accounts.actions.deactivate": "Desativar conta",

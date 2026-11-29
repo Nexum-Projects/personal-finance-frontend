@@ -8,8 +8,10 @@ import {
 } from "@/app/actions/analytics"
 import { getMonthlyPeriodsAnalytics } from "@/app/actions/monthly-periods/analytics"
 import { findManyMonthlyPeriods } from "@/app/actions/monthly-periods"
+import { findCreditCards } from "@/app/actions/accounts"
 import getSessionPreferences from "@/app/actions/auth/get-session-preferences"
 import { timeZoneToIana } from "@/utils/user-preferences"
+import type { ActionResponse } from "@/app/actions/types"
 
 // Calcular fechas por defecto (último mes)
 function getDateInTimeZone(date: Date, timeZone: string): string {
@@ -31,6 +33,15 @@ function getDefaultDates(timeZone: string) {
     startDate: getDateInTimeZone(startDate, timeZone),
     endDate: getDateInTimeZone(endDate, timeZone),
   }
+}
+
+/** Datos de una acción resuelta con éxito; `null` si falló. */
+function settledData<T>(
+  result: PromiseSettledResult<Awaited<ActionResponse<T>>>
+): T | null {
+  return result.status === "fulfilled" && result.value.status === "success"
+    ? result.value.data
+    : null
 }
 
 export default async function DashboardPage() {
@@ -70,6 +81,7 @@ export default async function DashboardPage() {
     trendsResult,
     balanceResult,
     monthlyPeriodsResult,
+    creditCardsResult,
   ] = await Promise.allSettled([
     getAnalyticsSummary({
       startDate: dateRange.startDate,
@@ -93,6 +105,7 @@ export default async function DashboardPage() {
       year: analyticsYear,
       order: "DESC",
     }),
+    findCreditCards(),
   ])
 
   const summary =
@@ -125,6 +138,7 @@ export default async function DashboardPage() {
     monthlyPeriodsResult.value.status === "success"
       ? monthlyPeriodsResult.value.data.data
       : []
+  const creditCards = settledData(creditCardsResult) ?? []
   const totalAccounts = summary?.totalAccounts ?? 0
 
   return (
@@ -144,6 +158,7 @@ export default async function DashboardPage() {
           }
           initialAnalyticsYear={analyticsYear}
           availableYears={[...availableYears, currentYear]}
+          creditCards={creditCards}
         />
       </div>
     </div>

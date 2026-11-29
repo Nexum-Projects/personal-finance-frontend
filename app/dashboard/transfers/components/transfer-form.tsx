@@ -26,6 +26,7 @@ type Props = {
   backToHref: string
   isOnEdit?: boolean
   accounts: Account[]
+  defaultToAccountId?: string
 }
 
 export function TransferForm({
@@ -35,6 +36,7 @@ export function TransferForm({
   backToHref,
   isOnEdit = false,
   accounts,
+  defaultToAccountId = "",
 }: Props) {
   const { preferredCurrency, timeZoneIana } = useUserPreferences()
   const { t } = useI18n()
@@ -57,7 +59,7 @@ export function TransferForm({
       description: "",
       transferDate: getCurrentDateInTimeZone(),
       fromAccountId: "",
-      toAccountId: "",
+      toAccountId: defaultToAccountId,
     },
   })
 

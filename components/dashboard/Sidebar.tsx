@@ -14,6 +14,7 @@ import {
   List,
   ArrowLeftRight,
   BookOpen,
+  CreditCard,
   Shield,
 } from "lucide-react"
 import { cn } from "@/lib/utils"
@@ -28,6 +29,7 @@ const handleLinkClick = (onClose?: () => void) => {
 const mainNavigationItems = [
   { nameKey: "nav.dashboard", href: "/dashboard", icon: House },
   { nameKey: "nav.accounts", href: "/dashboard/accounts", icon: Wallet },
+  { nameKey: "nav.cards", href: "/dashboard/cards", icon: CreditCard },
   { nameKey: "nav.transactions", href: "/dashboard/transactions", icon: List },
   {
     nameKey: "nav.transfers",

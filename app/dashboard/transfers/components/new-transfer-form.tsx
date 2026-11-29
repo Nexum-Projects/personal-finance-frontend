@@ -11,12 +11,17 @@ import { handleAuthError } from "@/utils/helpers/handle-auth-error"
 import type { Account } from "@/app/actions/transactions/types"
 import { useI18n } from "@/components/i18n/i18n-provider"
 
-type Props = {
+type Props = Readonly<{
   accounts: Account[]
   backToHref: string
-}
+  defaultToAccountId?: string
+}>
 
-export function NewTransferForm({ accounts, backToHref }: Props) {
+export function NewTransferForm({
+  accounts,
+  backToHref,
+  defaultToAccountId,
+}: Props) {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const router = useRouter()
   const { t } = useI18n()
@@ -67,6 +72,7 @@ export function NewTransferForm({ accounts, backToHref }: Props) {
       isSubmitting={isSubmitting}
       backToHref={backToHref}
       accounts={accounts}
+      defaultToAccountId={defaultToAccountId}
     />
   )
 }

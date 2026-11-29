@@ -12,19 +12,20 @@ import { SelectField } from "@/components/inputs/rhf/select-field"
 import { NumericField } from "@/components/inputs/rhf/numeric-field"
 import {
   accountSchema,
+  isCreditCard,
   type AccountFormValues,
 } from "@/app/actions/accounts/schema"
 import { humanizeAccountType } from "@/utils/helpers/humanize-account-type"
 import { useUserPreferences } from "@/components/preferences/user-preferences-provider"
 import { useI18n } from "@/components/i18n/i18n-provider"
 
-type Props = {
+type Props = Readonly<{
   defaultValues?: AccountFormValues
   onSubmit: SubmitHandler<AccountFormValues>
   isSubmitting?: boolean
   backToHref: string
   isOnEdit?: boolean
-}
+}>
 
 export function AccountForm({
   defaultValues,
@@ -43,6 +44,7 @@ export function AccountForm({
       initialBalance: undefined,
     },
   })
+  const creditCard = isCreditCard(form.watch("accountType"))
 
   return (
     <Form {...form}>
@@ -113,11 +115,46 @@ export function AccountForm({
             <NumericField
               control={form.control}
               decimalScale={2}
-              label={t("accounts.form.initialBalance.label")}
+              label={
+                creditCard
+                  ? t("accounts.form.currentDebt.label")
+                  : t("accounts.form.initialBalance.label")
+              }
               name="initialBalance"
               placeholder="0.00"
-              description={t("accounts.form.initialBalance.desc")}
+              description={
+                creditCard
+                  ? t("accounts.form.currentDebt.desc")
+                  : t("accounts.form.initialBalance.desc")
+              }
             />
+          )}
+
+          {creditCard && (
+            <>
+              <NumericField
+                control={form.control}
+                decimalScale={2}
+                label={t("accounts.form.creditLimit.label")}
+                name="creditLimit"
+                placeholder="0.00"
+                description={t("accounts.form.creditLimit.desc")}
+              />
+              <NumericField
+                control={form.control}
+                label={t("accounts.form.statementDay.label")}
+                name="statementDay"
+                placeholder="25"
+                description={t("accounts.form.day.desc")}
+              />
+              <NumericField
+                control={form.control}
+                label={t("accounts.form.paymentDueDay.label")}
+                name="paymentDueDay"
+                placeholder="5"
+                description={t("accounts.form.day.desc")}
+              />
+            </>
           )}
         </FormSection>
 
