@@ -48,6 +48,11 @@ describe("Dashboard charts", () => {
       screen.getByText(money(1500), { normalizer: (text) => text })
     ).toBeTruthy()
 
+    // Same text on server and browser: no ICU-dependent space before "%".
+    expect(within(firstList).getAllByRole("listitem")[0].textContent).toContain(
+      "25%"
+    )
+
     const disclosure = screen.getByText("Ver más categorías (1)")
     fireEvent.click(disclosure)
     expect(disclosure.closest("details")?.open).toBe(true)
