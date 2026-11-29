@@ -242,7 +242,7 @@ export default function Home() {
               width={42}
               height={42}
               priority
-              className="h-10 w-10 rounded-md"
+              className="h-10 w-10 rounded-md invert"
             />
             <span className="hidden text-sm font-semibold text-foreground sm:block">
               {siteName}
@@ -625,7 +625,7 @@ export default function Home() {
               alt=""
               width={28}
               height={28}
-              className="rounded"
+              className="rounded invert"
             />
             <span>{siteName}</span>
           </div>

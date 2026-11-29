@@ -87,25 +87,25 @@ export function SidebarUserSection({ onClose }: SidebarUserSectionProps) {
       : t("common.user")
 
   return (
-    <div className="border-t border-border p-4">
+    <div className="border-t border-white/10 p-4">
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <button
             type="button"
             className={cn(
-              "flex w-full items-center gap-3 rounded-md px-3 py-2 text-left",
-              "transition-colors hover:bg-accent hover:text-accent-foreground",
-              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              "flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left",
+              "transition-colors hover:bg-sidebar-accent",
+              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             )}
           >
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand text-white">
               <UserIcon className="h-5 w-5" />
             </div>
             <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-medium text-foreground">
+              <p className="truncate text-sm font-medium text-white">
                 {displayUsername}
               </p>
-              <p className="truncate text-xs text-muted-foreground">
+              <p className="truncate text-xs text-sidebar-foreground">
                 {displayRole}
               </p>
             </div>
@@ -167,7 +167,7 @@ export function SidebarUserSection({ onClose }: SidebarUserSectionProps) {
         </DropdownMenuContent>
       </DropdownMenu>
 
-      <div className="mt-3 text-center text-xs text-muted-foreground">
+      <div className="mt-3 text-center text-xs text-sidebar-foreground">
         {APP_VERSION}
       </div>
     </div>

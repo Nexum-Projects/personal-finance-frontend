@@ -95,7 +95,7 @@ export function ConfirmEmailClient({ token }: Props) {
               width={320}
               height={140}
               priority
-              className="h-auto w-auto"
+              className="h-auto w-auto invert"
             />
           </div>
           <CardTitle className="text-center text-xl font-bold">
@@ -118,12 +118,12 @@ export function ConfirmEmailClient({ token }: Props) {
           )}
 
           {status === "success" && (
-            <div className="rounded-md border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900 dark:border-emerald-900/40 dark:bg-emerald-950/40 dark:text-emerald-100">
+            <div className="rounded-md border border-success/20 bg-success-soft px-4 py-3 text-sm text-success">
               <div className="flex items-start gap-2">
                 <CircleCheck className="mt-0.5 h-5 w-5" />
                 <div>
                   <div className="font-medium">Email confirmado</div>
-                  <div className="text-emerald-800/90 dark:text-emerald-100/90">
+                  <div className="text-success/90">
                     Ya puedes iniciar sesión con tu usuario.
                   </div>
                 </div>

@@ -119,7 +119,7 @@ export function ResetPasswordClient() {
             )}
 
             {!token && (
-              <div className="rounded-md border border-yellow-500/20 bg-yellow-500/10 p-3 text-sm text-yellow-700 dark:text-yellow-300">
+              <div className="rounded-md border border-warning/20 bg-warning-soft p-3 text-sm text-warning">
                 No se encontró token en la URL. Solicita nuevamente el correo de
                 recuperación.
               </div>

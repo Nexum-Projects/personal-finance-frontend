@@ -4,13 +4,7 @@ import { Plus } from "lucide-react"
 import { findManyTransfers } from "@/app/actions/transfers"
 import { parseSearchParams } from "@/utils/parsers/parse-search-params"
 import { TransfersTable } from "./components/transfers-table"
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { getServerI18n } from "@/utils/i18n/server"
 import { PageContainer } from "@/components/display/containers/page-container"
@@ -93,17 +87,11 @@ export default async function TransfersPage(props: Props) {
         }
       />
 
-      <Card>
-        <CardHeader>
-          <CardTitle>{t("transfers.listTitle")}</CardTitle>
-          <CardDescription>{t("transfers.listSubtitle")}</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <Suspense fallback={<div>{t("common.loading")}</div>}>
-            <TransfersTable transfers={transfers} meta={meta} />
-          </Suspense>
-        </CardContent>
-      </Card>
+      <section aria-label={t("transfers.listTitle")}>
+        <Suspense fallback={<div>{t("common.loading")}</div>}>
+          <TransfersTable transfers={transfers} meta={meta} />
+        </Suspense>
+      </section>
     </PageContainer>
   )
 }

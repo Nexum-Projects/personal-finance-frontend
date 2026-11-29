@@ -1,15 +1,8 @@
 "use client"
 
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table"
+import { SearchInput } from "@/components/display/search-input"
+import { SortBar } from "@/components/display/sort-bar"
+import { InitialAvatar } from "@/components/display/list-avatar"
 import { humanizeCategoryType } from "@/utils/helpers/humanize-category-type"
 import type { Category } from "@/app/actions/categories/types"
 import { CategoriesRowActions } from "./categories-row-actions"
@@ -20,6 +13,7 @@ import { TablePagination } from "@/components/display/table-pagination"
 import { useTableSearchParams } from "@/hooks/use-table-search-params"
 import { formatDateTime } from "@/utils/helpers/format-date-time"
 type SortField = "name" | "categoryType" | "updatedAt"
+const SORT_FIELDS: SortField[] = ["name", "categoryType", "updatedAt"]
 
 interface CategoriesTableProps {
   categories: Category[]
@@ -49,88 +43,57 @@ export function CategoriesTable({
 
   return (
     <div className="space-y-4">
-      {/* Search Bar and Filters */}
-      <div className="flex items-center gap-4">
-        <div className="w-1/4">
-          <Input
-            placeholder={t("categories.searchPlaceholder")}
-            value={search}
-            onChange={(e) => handleSearch(e.target.value)}
-            className="w-full"
-          />
-        </div>
+      <div className="flex flex-wrap items-center gap-2">
+        <SearchInput
+          placeholder={t("categories.searchPlaceholder")}
+          value={search}
+          onChange={(e) => handleSearch(e.target.value)}
+        />
         <CategoriesFilters />
       </div>
 
-      {/* Table */}
-      <div className="rounded-md border">
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>
-                <Button
-                  variant="ghost"
-                  onClick={() => handleSort("name")}
-                  className="h-8 px-2 lg:px-3"
-                >
-                  {t("categories.table.name")}
-                  {getSortIcon("name")}
-                </Button>
-              </TableHead>
-              <TableHead>
-                <Button
-                  variant="ghost"
-                  onClick={() => handleSort("categoryType")}
-                  className="h-8 px-2 lg:px-3"
-                >
-                  {t("categories.table.type")}
-                  {getSortIcon("categoryType")}
-                </Button>
-              </TableHead>
-              <TableHead>
-                <Button
-                  variant="ghost"
-                  onClick={() => handleSort("updatedAt")}
-                  className="h-8 px-2 lg:px-3"
-                >
-                  {t("categories.table.updatedAt")}
-                  {getSortIcon("updatedAt")}
-                </Button>
-              </TableHead>
-              <TableHead className="w-16 text-center">
-                {t("categories.table.actions")}
-              </TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {categories.length === 0 ? (
-              <TableRow>
-                <TableCell colSpan={4} className="h-24 text-center">
-                  {t("categories.table.empty")}
-                </TableCell>
-              </TableRow>
-            ) : (
-              categories.map((category) => (
-                <TableRow key={category.id}>
-                  <TableCell className="font-medium">{category.name}</TableCell>
-                  <TableCell>
-                    {humanizeCategoryType(
-                      category.categoryType,
-                      preferredLanguage
-                    )}
-                  </TableCell>
-                  <TableCell>
-                    {formatDateTime(category.updatedAt, locale, timeZoneIana)}
-                  </TableCell>
-                  <TableCell className="text-center">
-                    <CategoriesRowActions category={category} />
-                  </TableCell>
-                </TableRow>
-              ))
-            )}
-          </TableBody>
-        </Table>
-      </div>
+      <SortBar
+        fields={SORT_FIELDS}
+        labels={{
+          name: t("categories.table.name"),
+          categoryType: t("categories.table.type"),
+          updatedAt: t("categories.table.updatedAt"),
+        }}
+        onSort={handleSort}
+        sortIcon={getSortIcon}
+      />
+
+      {categories.length === 0 ? (
+        <p className="rounded-2xl border bg-card px-4 py-10 text-center text-muted-foreground">
+          {t("categories.table.empty")}
+        </p>
+      ) : (
+        <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-[repeat(auto-fill,minmax(170px,1fr))]">
+          {categories.map((category) => (
+            <li
+              key={category.id}
+              className="grid content-start gap-2.5 rounded-[1.25rem] border bg-card p-3.5"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <InitialAvatar name={category.name} />
+                <CategoriesRowActions category={category} />
+              </div>
+              <div className="min-w-0">
+                <p className="break-words font-semibold">{category.name}</p>
+                <p className="text-xs text-muted-foreground">
+                  {humanizeCategoryType(
+                    category.categoryType,
+                    preferredLanguage
+                  )}
+                </p>
+                <p className="text-xs text-muted-foreground">
+                  {formatDateTime(category.updatedAt, locale, timeZoneIana)}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
 
       <TablePagination
         currentPage={currentPage}

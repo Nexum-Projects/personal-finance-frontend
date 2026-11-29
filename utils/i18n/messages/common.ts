@@ -12,6 +12,7 @@ export const ES_COMMON_MESSAGES = {
   "nav.profile.changePassword": "Cambiar contraseña",
   "nav.logout": "Cerrar sesión",
   "nav.menu": "Menú",
+  "nav.main": "Navegación principal",
 
   // Common
   "common.user": "Usuario",
@@ -90,6 +91,7 @@ export const EN_COMMON_MESSAGES = {
   "nav.profile.changePassword": "Change password",
   "nav.logout": "Sign out",
   "nav.menu": "Menu",
+  "nav.main": "Main navigation",
 
   // Common
   "common.user": "User",
@@ -169,6 +171,7 @@ export const PT_COMMON_MESSAGES = {
   "nav.profile.changePassword": "Alterar senha",
   "nav.logout": "Sair",
   "nav.menu": "Menu",
+  "nav.main": "Navegação principal",
 
   // Common
   "common.user": "Usuário",

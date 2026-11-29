@@ -4,13 +4,7 @@ import { Plus } from "lucide-react"
 import { findManyCategories } from "@/app/actions/categories"
 import { parseSearchParams } from "@/utils/parsers/parse-search-params"
 import { CategoriesTable } from "./components/categories-table"
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { getServerI18n } from "@/utils/i18n/server"
 
@@ -60,7 +54,7 @@ export default async function CategoriesPage(props: Props) {
       <div className="p-4 md:p-8">
         <div className="mx-auto max-w-7xl">
           <div className="mb-8">
-            <h1 className="text-3xl font-bold text-foreground">
+            <h1 className="text-[1.625rem] font-semibold tracking-[-0.01em] text-foreground">
               {t("categories.title")}
             </h1>
             <p className="mt-1 text-muted-foreground">
@@ -87,9 +81,9 @@ export default async function CategoriesPage(props: Props) {
   return (
     <div className="p-4 md:p-8">
       <div className="mx-auto max-w-7xl">
-        <div className="mb-8 flex items-center justify-between">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h1 className="text-3xl font-bold text-foreground">
+            <h1 className="text-[1.625rem] font-semibold tracking-[-0.01em] text-foreground">
               {t("categories.title")}
             </h1>
             <p className="mt-1 text-muted-foreground">
@@ -104,17 +98,11 @@ export default async function CategoriesPage(props: Props) {
           </Button>
         </div>
 
-        <Card>
-          <CardHeader>
-            <CardTitle>{t("categories.listTitle")}</CardTitle>
-            <CardDescription>{t("categories.listSubtitle")}</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <Suspense fallback={<div>{t("common.loading")}</div>}>
-              <CategoriesTable categories={categories} meta={meta} />
-            </Suspense>
-          </CardContent>
-        </Card>
+        <section aria-label={t("categories.listTitle")}>
+          <Suspense fallback={<div>{t("common.loading")}</div>}>
+            <CategoriesTable categories={categories} meta={meta} />
+          </Suspense>
+        </section>
       </div>
     </div>
   )

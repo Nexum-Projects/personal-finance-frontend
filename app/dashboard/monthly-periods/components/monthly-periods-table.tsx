@@ -118,11 +118,11 @@ export function MonthlyPeriodsTable({
                   <TableCell>{humanizeMonth(period.month, locale)}</TableCell>
                   <TableCell>
                     {period.isActive ? (
-                      <span className="text-emerald-600 dark:text-emerald-400">
+                      <span className="text-success">
                         {t("monthlyPeriods.status.active")}
                       </span>
                     ) : (
-                      <span className="text-red-600 dark:text-red-400">
+                      <span className="text-destructive">
                         {t("monthlyPeriods.status.inactive")}
                       </span>
                     )}

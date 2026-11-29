@@ -126,7 +126,7 @@ export default function LoginPage() {
               width={320}
               height={140}
               priority
-              className="h-auto w-auto"
+              className="h-auto w-auto invert"
             />
           </div>
           <CardDescription className="text-center">
