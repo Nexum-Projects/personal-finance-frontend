@@ -11,6 +11,7 @@ export default function robots(): MetadataRoute.Robots {
         "/dashboard/",
         "/logout/",
         "/login",
+        "/register",
         "/confirm-email/",
         "/confirm-password/",
         "/reset-password/",

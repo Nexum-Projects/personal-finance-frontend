@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { ArrowLeft, Users } from "lucide-react"
+import { ArrowLeft, MailPlus, Users } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { useI18n } from "@/components/i18n/i18n-provider"
 import { SidebarUserSection } from "@/components/dashboard/sidebar-user-section"
@@ -27,6 +27,7 @@ export function AdminSidebar({ onClose }: AdminSidebarProps) {
   const { t } = useI18n()
 
   const usersActive = pathname.startsWith("/dashboard/admin/users")
+  const invitationsActive = pathname.startsWith("/dashboard/admin/invitations")
 
   return (
     <div className="flex h-[100dvh] w-60 flex-col bg-sidebar text-white">
@@ -65,6 +66,19 @@ export function AdminSidebar({ onClose }: AdminSidebarProps) {
         >
           <Users className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
           {t("admin.nav.users")}
+        </Link>
+
+        <Link
+          href="/dashboard/admin/invitations"
+          onClick={() => handleLinkClick(onClose)}
+          aria-current={invitationsActive ? "page" : undefined}
+          className={cn(
+            sidebarLinkClass,
+            invitationsActive && sidebarActiveClass
+          )}
+        >
+          <MailPlus className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
+          {t("admin.nav.invitations")}
         </Link>
       </nav>
 

@@ -242,13 +242,7 @@ export default function LoginPage() {
             </div>
 
             <div className="text-center text-sm text-muted-foreground">
-              {t("auth.login.noAccount")}{" "}
-              <Link
-                href="/register"
-                className="text-primary underline-offset-4 hover:underline"
-              >
-                {t("auth.login.createAccount")}
-              </Link>
+              {t("auth.login.invitationOnly")}
             </div>
           </form>
         </CardContent>

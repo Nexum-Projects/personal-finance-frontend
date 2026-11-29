@@ -46,6 +46,30 @@ export const ES_ADMIN_MESSAGES = {
   "admin.error.invalid.title": "Respuesta inválida",
   "admin.error.invalid.message":
     "El servidor devolvió un formato de datos no reconocido.",
+
+  "admin.nav.invitations": "Invitaciones",
+  "admin.invitations.title": "Invitaciones",
+  "admin.invitations.subtitle":
+    "Las cuentas se crean solo con un enlace de invitación de un solo uso.",
+  "admin.invitations.create.title": "Invitar a una persona",
+  "admin.invitations.create.email": "Correo de la persona",
+  "admin.invitations.create.submit": "Crear enlace",
+  "admin.invitations.link.hint":
+    "Comparte este enlace con la persona. Solo se muestra ahora y caduca en 72 horas.",
+  "admin.invitations.link.label": "Enlace de invitación",
+  "admin.invitations.link.copy": "Copiar",
+  "admin.invitations.link.copied": "Copiado",
+  "admin.invitations.table.email": "Correo",
+  "admin.invitations.table.status": "Estado",
+  "admin.invitations.table.createdAt": "Creada",
+  "admin.invitations.table.expiresAt": "Caduca",
+  "admin.invitations.table.empty": "Todavía no hay invitaciones.",
+  "admin.invitations.status.PENDING": "Pendiente",
+  "admin.invitations.status.USED": "Usada",
+  "admin.invitations.status.REVOKED": "Revocada",
+  "admin.invitations.status.EXPIRED": "Caducada",
+  "admin.invitations.revoke": "Revocar",
+  "admin.invitations.revoked": "Invitación revocada.",
 } as const
 
 export const EN_ADMIN_MESSAGES = {
@@ -95,6 +119,30 @@ export const EN_ADMIN_MESSAGES = {
   "admin.error.invalid.title": "Invalid response",
   "admin.error.invalid.message":
     "The server returned an unrecognized data format.",
+
+  "admin.nav.invitations": "Invitations",
+  "admin.invitations.title": "Invitations",
+  "admin.invitations.subtitle":
+    "Accounts are created only from a single-use invitation link.",
+  "admin.invitations.create.title": "Invite someone",
+  "admin.invitations.create.email": "Person's email",
+  "admin.invitations.create.submit": "Create link",
+  "admin.invitations.link.hint":
+    "Share this link with the person. It is shown only now and expires in 72 hours.",
+  "admin.invitations.link.label": "Invitation link",
+  "admin.invitations.link.copy": "Copy",
+  "admin.invitations.link.copied": "Copied",
+  "admin.invitations.table.email": "Email",
+  "admin.invitations.table.status": "Status",
+  "admin.invitations.table.createdAt": "Created",
+  "admin.invitations.table.expiresAt": "Expires",
+  "admin.invitations.table.empty": "No invitations yet.",
+  "admin.invitations.status.PENDING": "Pending",
+  "admin.invitations.status.USED": "Used",
+  "admin.invitations.status.REVOKED": "Revoked",
+  "admin.invitations.status.EXPIRED": "Expired",
+  "admin.invitations.revoke": "Revoke",
+  "admin.invitations.revoked": "Invitation revoked.",
 } as const
 
 export const PT_ADMIN_MESSAGES = {
@@ -145,4 +193,28 @@ export const PT_ADMIN_MESSAGES = {
   "admin.error.invalid.title": "Resposta inválida",
   "admin.error.invalid.message":
     "O servidor retornou um formato de dados não reconhecido.",
+
+  "admin.nav.invitations": "Convites",
+  "admin.invitations.title": "Convites",
+  "admin.invitations.subtitle":
+    "As contas são criadas apenas com um link de convite de uso único.",
+  "admin.invitations.create.title": "Convidar uma pessoa",
+  "admin.invitations.create.email": "E-mail da pessoa",
+  "admin.invitations.create.submit": "Criar link",
+  "admin.invitations.link.hint":
+    "Compartilhe este link com a pessoa. Ele aparece só agora e expira em 72 horas.",
+  "admin.invitations.link.label": "Link de convite",
+  "admin.invitations.link.copy": "Copiar",
+  "admin.invitations.link.copied": "Copiado",
+  "admin.invitations.table.email": "E-mail",
+  "admin.invitations.table.status": "Status",
+  "admin.invitations.table.createdAt": "Criado",
+  "admin.invitations.table.expiresAt": "Expira",
+  "admin.invitations.table.empty": "Ainda não há convites.",
+  "admin.invitations.status.PENDING": "Pendente",
+  "admin.invitations.status.USED": "Usado",
+  "admin.invitations.status.REVOKED": "Revogado",
+  "admin.invitations.status.EXPIRED": "Expirado",
+  "admin.invitations.revoke": "Revogar",
+  "admin.invitations.revoked": "Convite revogado.",
 } as const

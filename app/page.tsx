@@ -250,14 +250,9 @@ export default function Home() {
           </Link>
 
           <div className="flex items-center gap-2">
-            <Button asChild variant="ghost" className="hidden sm:inline-flex">
+            <Button asChild>
               <Link href="/login" prefetch>
                 Iniciar sesión
-              </Link>
-            </Button>
-            <Button asChild>
-              <Link href="/register" prefetch>
-                Crear cuenta
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Link>
             </Button>
@@ -303,8 +298,8 @@ export default function Home() {
 
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <Button asChild size="lg" className="h-12">
-                <Link href="/register" prefetch>
-                  Comenzar gratis
+                <Link href="/login" prefetch>
+                  Iniciar sesión
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Link>
               </Button>
@@ -601,12 +596,6 @@ export default function Home() {
             </p>
             <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
               <Button asChild size="lg" className="h-12">
-                <Link href="/register" prefetch>
-                  Crear cuenta gratuita
-                  <ArrowRight className="ml-2 h-4 w-4" />
-                </Link>
-              </Button>
-              <Button asChild size="lg" variant="secondary" className="h-12">
                 <Link href="/login" prefetch>
                   <LockKeyhole className="mr-2 h-4 w-4" />
                   Iniciar sesión

@@ -31,6 +31,9 @@ export const ES_ERRORS_MESSAGES = {
   "errors.BAD_REQUEST/INVALID_CREDENTIALS.title": "Credenciales inválidas",
   "errors.BAD_REQUEST/INVALID_CREDENTIALS.desc":
     "Las credenciales proporcionadas son incorrectas.",
+  "errors.BAD_REQUEST/INVITATION_INVALID.title": "Invitación no válida",
+  "errors.BAD_REQUEST/INVITATION_INVALID.desc":
+    "La invitación ya se usó, se revocó, caducó o es de otro correo. Pide un enlace nuevo.",
   "errors.BAD_REQUEST/ACCOUNT_INACTIVE.title": "Cuenta inactiva",
   "errors.BAD_REQUEST/ACCOUNT_INACTIVE.desc":
     "Tu cuenta está inactiva. Por favor, contacta al administrador.",
@@ -183,6 +186,9 @@ export const EN_ERRORS_MESSAGES: Record<
   "errors.BAD_REQUEST/INVALID_CREDENTIALS.title": "Invalid credentials",
   "errors.BAD_REQUEST/INVALID_CREDENTIALS.desc":
     "The credentials provided are incorrect.",
+  "errors.BAD_REQUEST/INVITATION_INVALID.title": "Invalid invitation",
+  "errors.BAD_REQUEST/INVITATION_INVALID.desc":
+    "The invitation was used, revoked, expired or belongs to another email. Ask for a new link.",
   "errors.BAD_REQUEST/ACCOUNT_INACTIVE.title": "Inactive account",
   "errors.BAD_REQUEST/ACCOUNT_INACTIVE.desc":
     "Your account is inactive. Please contact the administrator.",
@@ -328,6 +334,9 @@ export const PT_ERRORS_MESSAGES: Record<
   "errors.BAD_REQUEST/INVALID_CREDENTIALS.title": "Credenciais inválidas",
   "errors.BAD_REQUEST/INVALID_CREDENTIALS.desc":
     "As credenciais fornecidas estão incorretas.",
+  "errors.BAD_REQUEST/INVITATION_INVALID.title": "Convite inválido",
+  "errors.BAD_REQUEST/INVITATION_INVALID.desc":
+    "O convite já foi usado, revogado, expirou ou é de outro e-mail. Peça um novo link.",
   "errors.BAD_REQUEST/ACCOUNT_INACTIVE.title": "Conta inativa",
   "errors.BAD_REQUEST/ACCOUNT_INACTIVE.desc":
     "Sua conta está inativa. Entre em contato com o administrador.",

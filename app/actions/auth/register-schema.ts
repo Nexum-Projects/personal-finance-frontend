@@ -8,6 +8,7 @@ import {
 
 export const registerSchema = z
   .object({
+    invitationToken: z.string().min(1),
     username: z
       .string()
       .min(1, "El nombre de usuario es requerido")
