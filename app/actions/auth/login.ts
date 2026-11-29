@@ -2,56 +2,30 @@
 
 import { cookies } from "next/headers"
 import { isAxiosError } from "axios"
-import { decodeJwt } from "jose"
-import { z } from "zod"
 
 import baseAxios from "../baseAxios"
 import { ActionResponse } from "../types"
 import { parseSessionApiError } from "@/app/actions/helpers/parse-session-api-error"
+import { parseSessionTokens, sessionCookies } from "@/utils/session"
 
 type Props = {
   usernameOrEmail: string
   password: string
 }
 
-const PageDetailResponseSchema = z.object({
-  data: z.object({ accessToken: z.string() }),
-})
-
 export default async function login({
   usernameOrEmail,
   password,
 }: Props): ActionResponse<null> {
   try {
-    const response = await baseAxios.post<
-      z.infer<typeof PageDetailResponseSchema>
-    >("/auth/login", {
+    const response = await baseAxios.post("/auth/login", {
       usernameOrEmail,
       password,
     })
-
-    const {
-      data: { accessToken },
-    } = PageDetailResponseSchema.parse(response.data)
-    const { exp } = decodeJwt(accessToken)
-    if (
-      typeof exp !== "number" ||
-      !Number.isFinite(exp) ||
-      exp * 1000 <= Date.now()
-    ) {
-      throw new Error("Invalid access token expiration")
-    }
+    const tokens = parseSessionTokens(response.data)
 
     const cookieStore = await cookies()
-    cookieStore.set("session", accessToken, {
-      expires: new Date(exp * 1000),
-      httpOnly: true,
-      path: "/",
-      sameSite: "lax",
-      secure: process.env.NODE_ENV === "production",
-    })
-    cookieStore.delete("refreshToken")
-
+    for (const cookie of sessionCookies(tokens)) cookieStore.set(cookie)
     return { status: "success", data: null }
   } catch (error) {
     if (isAxiosError(error) && error.response) {
