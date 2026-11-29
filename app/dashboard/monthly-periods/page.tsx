@@ -1,6 +1,6 @@
 import { Suspense } from "react"
 import Link from "next/link"
-import { Plus } from "lucide-react"
+import { LayoutTemplate, Plus } from "lucide-react"
 import { findManyMonthlyPeriods } from "@/app/actions/monthly-periods"
 import { parseSearchParams } from "@/utils/parsers/parse-search-params"
 import { MonthlyPeriodsTable } from "./components/monthly-periods-table"
@@ -84,12 +84,20 @@ export default async function MonthlyPeriodsPage(props: Props) {
         title={t("monthlyPeriods.title")}
         description={t("monthlyPeriods.subtitle")}
         actions={
-          <Button asChild>
-            <Link href="/dashboard/monthly-periods/new">
-              <Plus className="mr-2 h-4 w-4" />
-              {t("monthlyPeriods.actions.new")}
-            </Link>
-          </Button>
+          <div className="flex flex-wrap items-center gap-2">
+            <Button asChild variant="outline">
+              <Link href="/dashboard/monthly-periods/template">
+                <LayoutTemplate className="mr-2 h-4 w-4" />
+                {t("monthlyPeriods.template.action")}
+              </Link>
+            </Button>
+            <Button asChild>
+              <Link href="/dashboard/monthly-periods/new">
+                <Plus className="mr-2 h-4 w-4" />
+                {t("monthlyPeriods.actions.new")}
+              </Link>
+            </Button>
+          </div>
         }
       />
 

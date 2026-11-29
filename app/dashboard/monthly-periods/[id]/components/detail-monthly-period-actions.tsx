@@ -7,8 +7,9 @@ import {
   removeMonthlyPeriod,
   reactivateMonthlyPeriod,
 } from "@/app/actions/monthly-periods"
+import { saveBudgetTemplateFromPeriod } from "@/app/actions/budget-templates"
 import { Button } from "@/components/ui/button"
-import { Trash2, RotateCcw, Pencil } from "lucide-react"
+import { Trash2, RotateCcw, Pencil, LayoutTemplate } from "lucide-react"
 import { useConfirmationDialogStore } from "@/stores/confirmation-dialog-store"
 import { parseApiError } from "@/utils/helpers/parse-api-error"
 import { handleAuthError } from "@/utils/helpers/handle-auth-error"
@@ -65,6 +66,34 @@ export function DetailMonthlyPeriodActions({ monthlyPeriod }: Props) {
       },
       title: t("monthlyPeriods.confirmReactivate.title"),
     })
+  }
+
+  const handleSaveAsTemplate = () => {
+    confirmationDialog({
+      title: t("monthlyPeriods.template.confirmFromPeriod.title"),
+      description: t("monthlyPeriods.template.confirmFromPeriod.description"),
+      onConfirm: onSaveAsTemplate,
+      actions: {
+        confirm: t("monthlyPeriods.template.confirmFromPeriod.confirm"),
+        cancel: t("common.cancel"),
+      },
+    })
+  }
+
+  const onSaveAsTemplate = async () => {
+    const result = await saveBudgetTemplateFromPeriod(monthlyPeriod.id)
+    if (result.status === "error") {
+      if (handleAuthError(result.errors[0], router)) return
+      const humanizedError = parseApiError(
+        result.errors[0] || t("monthlyPeriods.template.errorSave")
+      )
+      toast.error(humanizedError.title, {
+        description: humanizedError.description,
+      })
+      return
+    }
+    toast.success(t("monthlyPeriods.template.toast.saved"))
+    router.push("/dashboard/monthly-periods/template")
   }
 
   const onRemove = async () => {
@@ -148,7 +177,11 @@ export function DetailMonthlyPeriodActions({ monthlyPeriod }: Props) {
   }
 
   return (
-    <div className="flex items-center gap-2">
+    <div className="flex flex-wrap items-center gap-2">
+      <Button variant="outline" onClick={handleSaveAsTemplate}>
+        <LayoutTemplate className="mr-2 h-4 w-4" />
+        {t("monthlyPeriods.template.saveFromPeriod")}
+      </Button>
       <Button asChild variant="outline">
         <Link href={`/dashboard/monthly-periods/${monthlyPeriod.id}/edit`}>
           <Pencil className="mr-2 h-4 w-4" />
