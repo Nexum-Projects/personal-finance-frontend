@@ -55,6 +55,13 @@ export const ES_DASHBOARD_MESSAGES = {
     "No hay datos disponibles para el año {year}",
   "dashboard.monthlyAnalytics.viewBudgetsTooltip":
     "Ver presupuestos por categoría",
+  "dashboard.monthlyAnalytics.month": "Mes",
+  "dashboard.monthlyAnalytics.hideBudgets": "Ocultar categorías",
+  "dashboard.monthlyAnalytics.viewBudgetsForPeriod":
+    "Ver presupuestos por categoría de {period}",
+  "dashboard.monthlyAnalytics.retry": "Reintentar",
+  "dashboard.monthlyAnalytics.exceeded": "Excedido {amount}",
+  "dashboard.monthlyAnalytics.available": "Disponible {amount}",
   "dashboard.monthlyAnalytics.rows.initialSaving": "Ahorro Inicial",
   "dashboard.monthlyAnalytics.rows.income": "Ingresos",
   "dashboard.monthlyAnalytics.rows.expenses": "Gastos",
@@ -138,6 +145,13 @@ export const EN_DASHBOARD_MESSAGES = {
   "dashboard.monthlyAnalytics.emptyForYear":
     "No data available for year {year}",
   "dashboard.monthlyAnalytics.viewBudgetsTooltip": "View budgets by category",
+  "dashboard.monthlyAnalytics.month": "Month",
+  "dashboard.monthlyAnalytics.hideBudgets": "Hide categories",
+  "dashboard.monthlyAnalytics.viewBudgetsForPeriod":
+    "View category budgets for {period}",
+  "dashboard.monthlyAnalytics.retry": "Try again",
+  "dashboard.monthlyAnalytics.exceeded": "Over budget by {amount}",
+  "dashboard.monthlyAnalytics.available": "{amount} available",
   "dashboard.monthlyAnalytics.rows.initialSaving": "Initial Savings",
   "dashboard.monthlyAnalytics.rows.income": "Income",
   "dashboard.monthlyAnalytics.rows.expenses": "Expenses",
@@ -220,6 +234,13 @@ export const PT_DASHBOARD_MESSAGES = {
   "dashboard.monthlyAnalytics.emptyForYear": "Sem dados para o ano {year}",
   "dashboard.monthlyAnalytics.viewBudgetsTooltip":
     "Ver orçamentos por categoria",
+  "dashboard.monthlyAnalytics.month": "Mês",
+  "dashboard.monthlyAnalytics.hideBudgets": "Ocultar categorias",
+  "dashboard.monthlyAnalytics.viewBudgetsForPeriod":
+    "Ver orçamentos por categoria de {period}",
+  "dashboard.monthlyAnalytics.retry": "Tentar novamente",
+  "dashboard.monthlyAnalytics.exceeded": "Excedido em {amount}",
+  "dashboard.monthlyAnalytics.available": "Disponível {amount}",
   "dashboard.monthlyAnalytics.rows.initialSaving": "Poupança inicial",
   "dashboard.monthlyAnalytics.rows.income": "Receitas",
   "dashboard.monthlyAnalytics.rows.expenses": "Despesas",

@@ -38,6 +38,7 @@ import {
 } from "@/app/actions/monthly-periods/analytics"
 import { formatAmount } from "@/utils/helpers/format-amount"
 import { toast } from "sonner"
+import { Wallet } from "lucide-react"
 import { useUserPreferences } from "@/components/preferences/user-preferences-provider"
 import { useI18n } from "@/components/i18n/i18n-provider"
 
@@ -49,6 +50,7 @@ interface DashboardContentProps {
   initialTotalAccounts: number
   initialAccountBalanceBreakdown: AccountBalanceBreakdown[]
   initialMonthlyPeriodsAnalytics: MonthlyPeriodAnalytics[]
+  initialMonthlyAnalyticsFailed: boolean
   initialAnalyticsYear: number
   availableYears: number[]
 }
@@ -61,6 +63,7 @@ export function DashboardContent({
   initialTotalAccounts,
   initialAccountBalanceBreakdown,
   initialMonthlyPeriodsAnalytics,
+  initialMonthlyAnalyticsFailed,
   initialAnalyticsYear,
   availableYears,
 }: DashboardContentProps) {
@@ -86,6 +89,9 @@ export function DashboardContent({
   >(initialMonthlyPeriodsAnalytics)
   const [analyticsYear, setAnalyticsYear] = useState(initialAnalyticsYear)
   const [isLoadingAnalytics, setIsLoadingAnalytics] = useState(false)
+  const [analyticsError, setAnalyticsError] = useState(
+    initialMonthlyAnalyticsFailed
+  )
 
   // Calcular fechas por defecto (último mes)
   const getDateInTimeZone = (date: Date): string => {
@@ -534,51 +540,48 @@ export function DashboardContent({
         </Card>
       </div>
 
-      {/* Tabla de Presupuestos Mensuales */}
       <Card>
-        <CardHeader>
-          <CardTitle>{t("dashboard.monthlyAnalytics.title")}</CardTitle>
-          <CardDescription>
-            {t("dashboard.monthlyAnalytics.subtitle")}
-          </CardDescription>
+        <CardHeader className="flex flex-row items-start gap-3 space-y-0 p-4 sm:p-6">
+          <span className="rounded-lg bg-primary/15 p-2 text-primary">
+            <Wallet className="h-5 w-5" aria-hidden="true" />
+          </span>
+          <div className="space-y-1">
+            <CardTitle className="text-xl sm:text-2xl">
+              {t("dashboard.monthlyAnalytics.title")}
+            </CardTitle>
+            <CardDescription>
+              {t("dashboard.monthlyAnalytics.subtitle")}
+            </CardDescription>
+          </div>
         </CardHeader>
-        <CardContent>
-          {isLoadingAnalytics ? (
-            <div className="flex h-[350px] items-center justify-center text-muted-foreground">
-              {t("common.loading")}
-            </div>
-          ) : (
-            <MonthlyPeriodsAnalyticsTable
-              data={monthlyPeriodsAnalytics}
-              currentYear={analyticsYear}
-              onYearChange={async (year) => {
-                // Actualizar el año inmediatamente para feedback visual
-                setAnalyticsYear(year)
-                // Activar estado de carga solo para esta sección
-                setIsLoadingAnalytics(true)
-                try {
-                  const result = await getMonthlyPeriodsAnalytics({
-                    year,
-                    order: "DESC",
-                  })
-                  if (result.status === "success") {
-                    setMonthlyPeriodsAnalytics(result.data.data)
-                  } else {
-                    toast.error(t("dashboard.errors.monthlyPeriods"), {
-                      description:
-                        result.errors[0]?.message ||
-                        t("dashboard.errors.unknown"),
-                    })
-                  }
-                } catch (error) {
-                  toast.error(t("dashboard.errors.monthlyPeriods"))
-                } finally {
-                  setIsLoadingAnalytics(false)
+        <CardContent className="px-4 pb-4 sm:px-6 sm:pb-6">
+          <MonthlyPeriodsAnalyticsTable
+            data={monthlyPeriodsAnalytics}
+            currentYear={analyticsYear}
+            availableYears={availableYears}
+            loading={isLoadingAnalytics}
+            error={analyticsError ? t("dashboard.errors.monthlyPeriods") : null}
+            onYearChange={async (year) => {
+              setAnalyticsYear(year)
+              setAnalyticsError(false)
+              setIsLoadingAnalytics(true)
+              try {
+                const result = await getMonthlyPeriodsAnalytics({
+                  year,
+                  order: "DESC",
+                })
+                if (result.status === "success") {
+                  setMonthlyPeriodsAnalytics(result.data.data)
+                } else {
+                  setAnalyticsError(true)
                 }
-              }}
-              availableYears={availableYears}
-            />
-          )}
+              } catch {
+                setAnalyticsError(true)
+              } finally {
+                setIsLoadingAnalytics(false)
+              }
+            }}
+          />
         </CardContent>
       </Card>
     </div>
