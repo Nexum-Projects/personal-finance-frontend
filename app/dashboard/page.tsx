@@ -138,10 +138,12 @@ export default async function DashboardPage() {
           initialTotalAccounts={totalAccounts}
           initialAccountBalanceBreakdown={accountBalanceBreakdown}
           initialMonthlyPeriodsAnalytics={monthlyPeriodsAnalytics}
-          initialAnalyticsYear={analyticsYear}
-          availableYears={
-            availableYears.length > 0 ? availableYears : [currentYear]
+          initialMonthlyAnalyticsFailed={
+            monthlyPeriodsResult.status === "rejected" ||
+            monthlyPeriodsResult.value.status === "error"
           }
+          initialAnalyticsYear={analyticsYear}
+          availableYears={[...availableYears, currentYear]}
         />
       </div>
     </div>

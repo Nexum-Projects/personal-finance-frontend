@@ -68,6 +68,7 @@ export default async function EditMonthlyBudgetPage(props: Props) {
     page: 1,
     limit: 100,
     pagination: false,
+    categoryType: "EXPENSE",
   })
 
   const categories =

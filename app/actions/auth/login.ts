@@ -2,6 +2,7 @@
 
 import { cookies } from "next/headers"
 import { isAxiosError } from "axios"
+import { decodeJwt } from "jose"
 import { z } from "zod"
 
 import baseAxios from "../baseAxios"
@@ -13,21 +14,14 @@ type Props = {
   password: string
 }
 
-const TokenResponseSchema = z.object({
-  accessToken: z.string(),
-  refreshToken: z.string(),
-})
-
 const PageDetailResponseSchema = z.object({
-  data: TokenResponseSchema,
+  data: z.object({ accessToken: z.string() }),
 })
 
 export default async function login({
   usernameOrEmail,
   password,
-}: Props): Promise<
-  ActionResponse<{ accessToken: string; refreshToken: string }>
-> {
+}: Props): ActionResponse<null> {
   try {
     const response = await baseAxios.post<
       z.infer<typeof PageDetailResponseSchema>
@@ -36,40 +30,29 @@ export default async function login({
       password,
     })
 
-    const validatedResponse = PageDetailResponseSchema.parse(response.data)
-    const { accessToken, refreshToken } = validatedResponse.data
-
-    // Guardar el accessToken en la cookie 'session' (httpOnly para seguridad)
-    const expires = new Date(Date.now() + 3600 * 1000 * 8) // 8 horas
+    const {
+      data: { accessToken },
+    } = PageDetailResponseSchema.parse(response.data)
+    const { exp } = decodeJwt(accessToken)
+    if (
+      typeof exp !== "number" ||
+      !Number.isFinite(exp) ||
+      exp * 1000 <= Date.now()
+    ) {
+      throw new Error("Invalid access token expiration")
+    }
 
     const cookieStore = await cookies()
     cookieStore.set("session", accessToken, {
-      expires,
+      expires: new Date(exp * 1000),
       httpOnly: true,
       path: "/",
       sameSite: "lax",
       secure: process.env.NODE_ENV === "production",
     })
+    cookieStore.delete("refreshToken")
 
-    // Guardar refreshToken en otra cookie (opcional, si lo necesitas)
-    if (refreshToken) {
-      const refreshExpires = new Date(Date.now() + 3600 * 1000 * 24 * 30) // 30 días
-      cookieStore.set("refreshToken", refreshToken, {
-        expires: refreshExpires,
-        httpOnly: true,
-        path: "/",
-        sameSite: "lax",
-        secure: process.env.NODE_ENV === "production",
-      })
-    }
-
-    return {
-      status: "success",
-      data: {
-        accessToken,
-        refreshToken,
-      },
-    }
+    return { status: "success", data: null }
   } catch (error) {
     if (isAxiosError(error) && error.response) {
       const responseData = error.response.data

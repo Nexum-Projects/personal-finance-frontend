@@ -96,15 +96,14 @@ export default async function DocsDashboardPage() {
             "Useful to spot accounts that have the biggest weight in your total balance",
           ],
           placeholderBalanceTitle: "[IMAGE / GIF] Balance by account tooltip",
-          monthlyAnalyticsTitle: "Monthly Budget Analytics (table)",
+          monthlyAnalyticsTitle: "Monthly Budget Analytics",
           monthlyAnalyticsBullets: [
-            "Year filter: changes the year shown in the table.",
-            "Columns per month and a final Total column that sums the whole year.",
-            "Click on a month: opens a dialog with category budgets for that monthly period.",
-            "Interpretation: “Remaining” shows how much room is left to spend (or how much you exceeded).",
+            "On mobile, select a year and month to see the balance and open “View budgets by category”.",
+            "On desktop, compare months in the annual table and select a month to open its categories below.",
+            "The accumulated savings total shows the closing amount for the last month in the selected year.",
           ],
           placeholderMonthlyTitle:
-            "[IMAGE / GIF] Table + category budgets dialog",
+            "[IMAGE / GIF] Monthly overview and category budgets",
           tipPrefix: "Tip: if you want to go deeper into monthly budgets, see ",
           tipLinkText: "Monthly budgets",
           tipSuffix: ".",
@@ -166,15 +165,14 @@ export default async function DocsDashboardPage() {
             ],
             placeholderBalanceTitle:
               "[IMAGEM / GIF] Tooltip de saldo por conta",
-            monthlyAnalyticsTitle: "Análise de Orçamento Mensal (tabela)",
+            monthlyAnalyticsTitle: "Análise de Orçamento Mensal",
             monthlyAnalyticsBullets: [
-              "Filtro de ano: muda o ano mostrado na tabela.",
-              "Colunas por mês e uma coluna final Total que soma o ano inteiro.",
-              "Clique em um mês: abre um diálogo com orçamentos por categoria do período mensal.",
-              "Interpretação: “Restante” mostra quanto ainda pode gastar (ou quanto excedeu).",
+              "No celular, selecione o ano e o mês para ver o saldo e abrir “Ver orçamentos por categoria”.",
+              "No computador, compare os meses na tabela anual e selecione um mês para ver as categorias abaixo.",
+              "O total da poupança acumulada mostra o valor de fechamento do último mês do ano selecionado.",
             ],
             placeholderMonthlyTitle:
-              "[IMAGEM / GIF] Tabela + diálogo de orçamentos por categoria",
+              "[IMAGEM / GIF] Resumo mensal e orçamentos por categoria",
             tipPrefix: "Dica: para aprofundar em orçamentos mensais, veja ",
             tipLinkText: "Orçamentos mensais",
             tipSuffix: ".",
@@ -235,15 +233,14 @@ export default async function DocsDashboardPage() {
             ],
             placeholderBalanceTitle:
               "[IMAGEN / GIF] Tooltip de balance por cuenta",
-            monthlyAnalyticsTitle: "Analítica de Presupuesto Mensual (tabla)",
+            monthlyAnalyticsTitle: "Analítica de Presupuesto Mensual",
             monthlyAnalyticsBullets: [
-              "Filtro de año: cambia el año mostrado en la tabla.",
-              "Columnas por mes y una columna final Total que suma el año completo.",
-              "Click en un mes: abre un diálogo con presupuestos por categoría del período mensual.",
-              "Interpretación: “Restante” indica cuánto margen queda por gastar (o cuánto se excedió).",
+              "En móvil, selecciona el año y el mes para ver el balance y abrir «Ver presupuestos por categoría».",
+              "En escritorio, compara los meses en la tabla anual y selecciona un mes para ver sus categorías debajo.",
+              "El total del ahorro acumulado muestra el saldo de cierre del último mes del año seleccionado.",
             ],
             placeholderMonthlyTitle:
-              "[IMAGEN / GIF] Tabla + diálogo de presupuestos por categoría",
+              "[IMAGEN / GIF] Resumen mensual y presupuestos por categoría",
             tipPrefix:
               "Tip: si quieres profundizar en presupuestos mensuales, revisa ",
             tipLinkText: "Presupuestos mensuales",
