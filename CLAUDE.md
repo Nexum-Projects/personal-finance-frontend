@@ -9,6 +9,10 @@ API mediante Server Actions (`app/actions/*`, axios en `app/actions/baseAxios.ts
   transactions, transfers, monthly-periods, admin…), con su `components/`.
 - `app/actions/<módulo>/` — Server Actions hacia el API.
 - `components/ui/` — componentes shadcn.
+- `app/dashboard/loans/` — préstamos entre personas: lista con pestañas «Me deben / Debo»,
+  alta y edición con interés opcional (vista previa en `loan-format.ts`, que replica el
+  cálculo del API), detalle con abonos y tabla de pagos. «Próximos pagos» del Inicio
+  (`credit-cards-overview.tsx`) mezcla tarjetas y préstamos.
 - `utils/env.ts` — variables de entorno.
 - i18n: textos vía `t("…")`; no hardcodear strings en la UI.
 

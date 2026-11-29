@@ -13,6 +13,7 @@ import { DashboardCharts } from "./dashboard-charts"
 import { MonthlyPeriodsAnalyticsTable } from "./monthly-periods-analytics-table"
 import { CreditCardsOverview } from "./credit-cards-overview"
 import type { CreditCardSummary } from "@/app/actions/accounts"
+import type { Loan } from "@/app/actions/loans"
 import {
   getAnalyticsSummary,
   getExpenseCategoryBreakdown,
@@ -46,6 +47,7 @@ interface DashboardContentProps {
   initialAnalyticsYear: number
   availableYears: number[]
   creditCards: CreditCardSummary[]
+  loans?: Loan[]
 }
 
 export function DashboardContent({
@@ -60,6 +62,7 @@ export function DashboardContent({
   initialAnalyticsYear,
   availableYears,
   creditCards,
+  loans = [],
 }: DashboardContentProps) {
   const { preferredCurrency, timeZoneIana } = useUserPreferences()
   const { t } = useI18n()
@@ -356,7 +359,7 @@ export function DashboardContent({
         </Card>
       </div>
 
-      <CreditCardsOverview cards={creditCards} />
+      <CreditCardsOverview cards={creditCards} loans={loans} />
 
       {/* Cards adicionales */}
       <div className="grid gap-4 md:grid-cols-2">
